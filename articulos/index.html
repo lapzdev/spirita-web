@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- La codificación conserva tildes y ñ. El viewport adapta la página a la pantalla. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Cambia el título y la descripción al crear una página. Resume su contenido real. -->
+  <title>Artículos de tarot, astrología, yoga e intimidad · Spirita</title>
+  <meta name="description" content="Explora los artículos de Spirita por tema. Encuentra guías para empezar en tarot y yoga, lecturas críticas de astrología y conversaciones sobre intimidad.">
+
+  <!-- Estos datos describen la página al compartirla en redes. -->
+  <meta property="og:site_name" content="Spirita">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Artículos de tarot, astrología, yoga e intimidad · Spirita">
+  <meta property="og:description" content="Explora los artículos de Spirita por tema. Encuentra guías para empezar en tarot y yoga, lecturas críticas de astrología y conversaciones sobre intimidad.">
+
+  <!-- Las rutas relativas funcionan desde el directorio de esta página. -->
+  <meta name="theme-color" content="#17152b">
+  <link rel="icon" href="../assets/imagenes/ojo-spirita.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+</head>
+<body>
+  <!-- Este atajo permite llegar al contenido con el teclado. -->
+  <a class="salto boton" href="#contenido">Saltar al contenido</a>
+
+  <!-- Cabecera común. aria-current identifica la página actual cuando es un enlace del menú. -->
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="../" aria-label="Spirita, inicio">
+        <img src="../assets/imagenes/ojo-spirita.svg" width="32" height="32" alt="">
+        <span>SPIRITA</span>
+      </a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="../">Inicio</a></li>
+          <li><a href="../articulos/" aria-current="page">Artículos</a></li>
+          <li><a href="../sobre/">Sobre Spirita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- tabindex permite que el salto de teclado dirija el foco a esta región. -->
+  <main id="contenido" tabindex="-1">
+    <div class="contenedor archivo">
+      <!-- Entrada al archivo. Se listan los artículos aunque el navegador tenga JavaScript desactivado. -->
+      <header class="introduccion">
+        <h1 class="titulo-principal">Artículos</h1>
+        <p class="bajada">Elige una lectura sobre espiritualidad, símbolos, yoga o intimidad.</p>
+        <nav aria-label="Temas de la revista">
+          <ul class="lista-temas">
+            <li><a href="#simbolos-y-tradiciones">Símbolos y tradiciones</a></li>
+            <li><a href="#cuerpo-y-practica">Cuerpo y práctica</a></li>
+            <li><a href="#intimidad">Intimidad</a></li>
+          </ul>
+        </nav>
+      </header>
+      <!-- Cada tema tiene un identificador para poder enlazarlo desde la portada. -->
+      <section class="bloque-tema" aria-labelledby="la-revista">
+        <div class="encabezado-seccion">
+          <h2 class="titulo-seccion" id="la-revista">La revista</h2>
+          <p>Empieza por la carta de la redacción.</p>
+        </div>
+        <div class="cuadricula">
+          <article class="tarjeta">
+            <div class="tarjeta-img">
+              <img src="../assets/imagenes/presentacion-480.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="tarjeta-cuerpo">
+              <p class="etiqueta">Carta de la redacción</p>
+              <h3><a href="../articulos/presentacion/">Una revista para hacer mejores preguntas</a></h3>
+              <p>Una revista en español sobre la vida interior, el movimiento y los vínculos.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- Cada tema tiene un identificador para poder enlazarlo desde la portada. -->
+      <section class="bloque-tema" aria-labelledby="simbolos-y-tradiciones">
+        <div class="encabezado-seccion">
+          <h2 class="titulo-seccion" id="simbolos-y-tradiciones">Símbolos y tradiciones</h2>
+          <p>Tarot, astrología y formas de dar sentido a lo que vivimos.</p>
+        </div>
+        <div class="cuadricula">
+          <article class="tarjeta">
+            <div class="tarjeta-img">
+              <img src="../assets/imagenes/casualizacion-480.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="tarjeta-cuerpo">
+              <p class="etiqueta">Espiritualidad · Lectura crítica</p>
+              <h3><a href="../articulos/casualizacion/">Lo que hacemos con una coincidencia</a></h3>
+              <p>Qué propone José Luis Parise y qué podemos aprender al examinar su método paso a paso.</p>
+            </div>
+          </article>
+          <article class="tarjeta">
+            <div class="tarjeta-img">
+              <img src="../assets/imagenes/ley-de-la-atraccion-480.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="tarjeta-cuerpo">
+              <p class="etiqueta">Espiritualidad · Deseo y acción</p>
+              <h3><a href="../articulos/ley-de-la-atraccion/">Antes de pedirle al universo</a></h3>
+              <p>Una lectura de la manifestación y un ejercicio para llevar una intención a la práctica.</p>
+            </div>
+          </article>
+          <article class="tarjeta">
+            <div class="tarjeta-img">
+              <img src="../assets/imagenes/tarot-480.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="tarjeta-cuerpo">
+              <p class="etiqueta">Tarot · Guía</p>
+              <h3><a href="../articulos/tarot/">Aprender a mirar una carta</a></h3>
+              <p>Una guía para leer los símbolos sin prisa y elegir tu primer mazo con criterio propio.</p>
+            </div>
+          </article>
+          <article class="tarjeta">
+            <div class="tarjeta-img">
+              <img src="../assets/imagenes/horoscopo-480.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="tarjeta-cuerpo">
+              <p class="etiqueta">Astrología · Lectura crítica</p>
+              <h3><a href="../articulos/horoscopo/">Lo que leemos en los astros</a></h3>
+              <p>Por qué un texto breve se siente personal y cómo leerlo con espíritu crítico.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- Cada tema tiene un identificador para poder enlazarlo desde la portada. -->
+      <section class="bloque-tema" aria-labelledby="cuerpo-y-practica">
+        <div class="encabezado-seccion">
+          <h2 class="titulo-seccion" id="cuerpo-y-practica">Cuerpo y práctica</h2>
+          <p>Yoga y bienestar para empezar con preguntas concretas.</p>
+        </div>
+        <div class="cuadricula">
+          <article class="tarjeta">
+            <div class="tarjeta-img">
+              <img src="../assets/imagenes/yoga-480.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="tarjeta-cuerpo">
+              <p class="etiqueta">Yoga · Guía</p>
+              <h3><a href="../articulos/yoga/">Entrar a yoga por primera vez</a></h3>
+              <p>Preguntas para elegir una clase, ser principiante y decidir si quieres volver.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- Cada tema tiene un identificador para poder enlazarlo desde la portada. -->
+      <section class="bloque-tema" aria-labelledby="intimidad">
+        <div class="encabezado-seccion">
+          <h2 class="titulo-seccion" id="intimidad">Intimidad</h2>
+          <p>Deseo, consentimiento y conversaciones que importan.</p>
+        </div>
+        <div class="cuadricula">
+          <article class="tarjeta">
+            <div class="tarjeta-img">
+              <img src="../assets/imagenes/sexualidad-consciente-480.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="tarjeta-cuerpo">
+              <p class="etiqueta">Intimidad · Conversación adulta</p>
+              <h3><a href="../articulos/sexualidad-consciente/">El deseo también se conversa</a></h3>
+              <p>Sexualidad consciente, consentimiento y preguntas para entender una propuesta de tantra.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pie compartido con el acceso al criterio editorial y de afiliación. -->
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <a class="marca" href="../" aria-label="Spirita, inicio">
+        <img src="../assets/imagenes/ojo-spirita.svg" width="32" height="32" alt="">
+        <span>SPIRITA</span>
+      </a>
+      <a href="../sobre/#afiliacion">Cómo elegimos qué recomendar</a>
+    </div>
+  </footer>
+</body>
+</html>

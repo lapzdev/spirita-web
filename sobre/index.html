@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- La codificación conserva tildes y ñ. El viewport adapta la página a la pantalla. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Cambia el título y la descripción al crear una página. Resume su contenido real. -->
+  <title>Sobre Spirita · Criterio editorial y afiliación</title>
+  <meta name="description" content="Conoce Spirita y su visión editorial para hablar de tarot, yoga e intimidad. Entiende cómo seleccionamos productos y señalamos los enlaces afiliados.">
+
+  <!-- Estos datos describen la página al compartirla en redes. -->
+  <meta property="og:site_name" content="Spirita">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sobre Spirita · Criterio editorial y afiliación">
+  <meta property="og:description" content="Conoce Spirita y su visión editorial para hablar de tarot, yoga e intimidad. Entiende cómo seleccionamos productos y señalamos los enlaces afiliados.">
+
+  <!-- Las rutas relativas funcionan desde el directorio de esta página. -->
+  <meta name="theme-color" content="#17152b">
+  <link rel="icon" href="../assets/imagenes/ojo-spirita.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+</head>
+<body>
+  <!-- Este atajo permite llegar al contenido con el teclado. -->
+  <a class="salto boton" href="#contenido">Saltar al contenido</a>
+
+  <!-- Cabecera común. aria-current identifica la página actual cuando es un enlace del menú. -->
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="../" aria-label="Spirita, inicio">
+        <img src="../assets/imagenes/ojo-spirita.svg" width="32" height="32" alt="">
+        <span>SPIRITA</span>
+      </a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="../">Inicio</a></li>
+          <li><a href="../articulos/">Artículos</a></li>
+          <li><a href="../sobre/" aria-current="page">Sobre Spirita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- tabindex permite que el salto de teclado dirija el foco a esta región. -->
+  <main id="contenido" tabindex="-1">
+    <div class="contenedor">
+      <!-- Presenta la misión y la visión a lectoras y colaboradoras. -->
+      <header class="introduccion">
+        <h1 class="titulo-principal">Sobre Spirita</h1>
+        <p class="bajada">Una revista en español para hablar de lo que creemos, lo que practicamos y cómo vivimos la intimidad.</p>
+      </header>
+
+      <div class="prosa sobre">
+        <!-- Las tres secciones dan contexto a la propuesta editorial. -->
+        <section aria-labelledby="revista">
+          <h2 id="revista">Qué encontrarás aquí</h2>
+          <p>Leemos el tarot y la astrología en el contexto de sus tradiciones. Exploramos el yoga y el bienestar con preguntas que puedas llevar a la práctica. Hablamos de deseo, placer y consentimiento con palabras directas.</p>
+          <p>Queremos que Spirita crezca con entrevistas, colaboraciones y encuentros donde puedas seguir conversando sobre una lectura.</p>
+          <p><a href="../articulos/presentacion/">Lee nuestra carta de presentación</a>.</p>
+        </section>
+
+        <!-- El criterio explica cómo se tratan testimonios, tradiciones e investigaciones. -->
+        <section aria-labelledby="criterio">
+          <h2 id="criterio">Nuestro criterio editorial</h2>
+          <p>Cuando una idea pertenece a una tradición, lo decimos. Cuando contamos una experiencia, identificamos quién la vivió. Cuando citamos una investigación, enlazamos la fuente y procuramos explicar qué estudió.</p>
+        </section>
+
+        <!-- Esta sección sirve como destino del enlace de transparencia en el pie. -->
+        <section aria-labelledby="afiliacion">
+          <h2 id="afiliacion">Cómo elegimos qué recomendar</h2>
+          <p>Una recomendación debe responder a la pregunta de la lectora. Explicamos para quién sirve el producto y qué comparar antes de elegirlo. Si una compra puede generar una comisión para Spirita, encontrarás el aviso junto al enlace.</p>
+          <p>Durante esta edición piloto verás tarjetas de muestra que identifican el tipo de producto previsto.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pie compartido con el acceso al criterio editorial y de afiliación. -->
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <a class="marca" href="../" aria-label="Spirita, inicio">
+        <img src="../assets/imagenes/ojo-spirita.svg" width="32" height="32" alt="">
+        <span>SPIRITA</span>
+      </a>
+      <a href="../sobre/#afiliacion">Cómo elegimos qué recomendar</a>
+    </div>
+  </footer>
+</body>
+</html>

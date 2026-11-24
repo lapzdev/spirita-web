@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- La codificación conserva tildes y ñ. El viewport adapta la página a la pantalla. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Cambia el título y la descripción al crear una página. Resume su contenido real. -->
+  <title>Spirita: una revista para hacer mejores preguntas · Spirita</title>
+  <meta name="description" content="Una presentación de Spirita, revista en español sobre vida interior, tarot, yoga y sexualidad consciente.">
+
+  <!-- Estos datos describen la página al compartirla en redes. -->
+  <meta property="og:site_name" content="Spirita">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Spirita: una revista para hacer mejores preguntas · Spirita">
+  <meta property="og:description" content="Una presentación de Spirita, revista en español sobre vida interior, tarot, yoga y sexualidad consciente.">
+
+  <!-- Las rutas relativas funcionan desde el directorio de esta página. -->
+  <meta name="theme-color" content="#17152b">
+  <link rel="icon" href="../../assets/imagenes/ojo-spirita.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/estilos.css">
+</head>
+<body>
+  <!-- Este atajo permite llegar al contenido con el teclado. -->
+  <a class="salto boton" href="#contenido">Saltar al contenido</a>
+
+  <!-- Cabecera común. aria-current identifica la página actual cuando es un enlace del menú. -->
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="../../" aria-label="Spirita, inicio">
+        <img src="../../assets/imagenes/ojo-spirita.svg" width="32" height="32" alt="">
+        <span>SPIRITA</span>
+      </a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="../../">Inicio</a></li>
+          <li><a href="../../articulos/">Artículos</a></li>
+          <li><a href="../../sobre/">Sobre Spirita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- tabindex permite que el salto de teclado dirija el foco a esta región. -->
+  <main id="contenido" tabindex="-1">
+    <!-- El artículo completo está disponible como HTML para leerlo y enlazarlo directamente. -->
+    <article class="contenedor" aria-labelledby="titulo-articulo">
+      <!-- Volver al índice ayuda también cuando se llega desde una búsqueda. -->
+      <nav class="ruta" aria-label="Ruta de navegación">
+        <a href="../">Artículos</a>
+      </nav>
+
+      <!-- Cabecera editorial. Conserva la firma y actualiza la bajada para una pieza nueva. -->
+      <header class="articulo-cabecera">
+        <p class="etiqueta">Carta de la redacción</p>
+        <h1 class="titulo-principal" id="titulo-articulo">Una revista para hacer mejores preguntas</h1>
+        <p class="bajada">Una revista en español sobre la vida interior, el movimiento y los vínculos.</p>
+        <p class="firma">Por Redacción Spirita</p>
+      </header>
+
+      <!-- La fotografía se acompaña de crédito y ficha de origen. -->
+      <figure class="articulo-foto">
+        <img src="../../assets/imagenes/presentacion-480.webp" srcset="../../assets/imagenes/presentacion-480.webp 480w, ../../assets/imagenes/presentacion-960.webp 960w"
+          sizes="(min-width: 60rem) 960px, calc(100vw - 36px)" width="480" height="600" alt="Libro abierto junto a una ventana con luz suave" fetchpriority="high">
+        <figcaption class="credito">Fotografía de <a href="https://www.pexels.com/photo/open-book-lying-on-bed-with-sea-outside-window-10608222/">Ron Lach en Pexels</a></figcaption>
+      </figure>
+
+      <!-- details crea un índice desplegable con el comportamiento nativo del navegador. -->
+      <div class="lectura-disposicion">
+        <nav class="navegacion-articulo" aria-label="En este artículo">
+          <details>
+            <summary>En este artículo</summary>
+            <ul>
+              <li><a href="#introduccion">Para empezar</a></li>
+              <li><a href="#seccion-1">Qué nos reúne aquí</a></li>
+              <li><a href="#seccion-2">Cómo leerás una pieza de Spirita</a></li>
+              <li><a href="#seccion-3">Una conversación que continúa</a></li>
+              <li><a href="#seccion-4">Por dónde empezar</a></li>
+              <li><a href="#producto-relacionado">Qué mirar antes de comprar</a></li>
+            </ul>
+          </details>
+        </nav>
+
+        <!-- Columna de lectura. La tarjeta de muestra aparece después del desarrollo del tema. -->
+        <div class="prosa">
+          <!-- Sección del artículo. El identificador del título enlaza con el índice. -->
+          <section aria-labelledby="introduccion">
+            <h2 id="introduccion">Para empezar</h2>
+            <p>Hay días en los que una carta de tarot, una conversación incómoda o una primera clase de yoga despiertan la misma inquietud. ¿Qué puedo hacer con lo que acabo de descubrir sobre mí? Spirita nace para seguir ese tipo de preguntas con tiempo, curiosidad y buenas fuentes.</p>
+            <p>Nos interesan las prácticas que las personas incorporan a su vida para buscar sentido, sentirse presentes o hablar de asuntos íntimos. Queremos entender de dónde vienen, cómo han cambiado y qué encuentran en ellas quienes las practican. A veces la respuesta está en un libro. Otras, en una conversación que todavía no hemos tenido.</p>
+            <p>Puedes llegar buscando un mazo, una explicación sobre tu signo o una guía para empezar yoga. Ojalá al terminar tengas una idea más clara, una lectura que merezca tu tiempo y una pregunta propia.</p>
+            <blockquote><p>Una buena pregunta cambia lo que miramos cuando volvemos a la vida cotidiana.</p></blockquote>
+          </section>
+
+          <!-- Sección del artículo. El identificador del título enlaza con el índice. -->
+          <section aria-labelledby="seccion-1">
+            <h2 id="seccion-1">Qué nos reúne aquí</h2>
+            <p>En una mesa caben objetos muy distintos: un mazo de cartas, un cuaderno con un horario de clases y un libro sobre deseo. De cerca se ve que cada objeto viene de un mundo. El mazo tiene una historia artística. El yoga reúne prácticas y tradiciones de la India que se han transmitido y transformado. Hablar de deseo implica hablar de cuerpos, relaciones, expectativas y libertad. Juntarlos tiene sentido cuando la pregunta es cómo damos significado a lo que vivimos.</p>
+            <p>En <strong>Símbolos y tradiciones</strong> vamos a mirar las cartas, los horóscopos y los textos esotéricos con el mismo interés que ponemos en una novela o una pintura. ¿Qué ideas tienen detrás? ¿Qué interpretaciones se han vuelto populares y a quién pertenece cada una? Un texto puede seducir por su manera de contar el mundo y dejar preguntas abiertas sobre los hechos que dice explicar.</p>
+            <p>En <strong>Cuerpo y práctica</strong> nos preguntaremos cómo empezar y qué formas de aprender existen. En <strong>Intimidad</strong> habrá espacio para deseo, consentimiento, comunicación y maneras de habitar el cuerpo. Cada sección tendrá su propio ritmo. Puedes entrar por cualquier tema y volver cuando otra pregunta te traiga.</p>
+            <blockquote><p>Símbolos y tradiciones · Cuerpo y práctica · Intimidad</p></blockquote>
+          </section>
+
+          <!-- Sección del artículo. El identificador del título enlaza con el índice. -->
+          <section aria-labelledby="seccion-2">
+            <h2 id="seccion-2">Cómo leerás una pieza de Spirita</h2>
+            <p>Imagina un artículo que empieza con una autora diciendo que una coincidencia le cambió la vida. Su relato merece atención. Antes de hacer de él una regla general, tenemos trabajo por delante: entender qué ocurrió, comprobar qué sabemos por otras fuentes y distinguir los detalles que la autora pudo conocer en aquel momento de los que adquirieron significado después. Esa distancia entre vivir algo y explicarlo también puede formar parte de la historia.</p>
+            <p>Al hablar de una tradición citaremos a quienes la documentan y a quienes la practican. En una entrevista verás qué palabras son de la persona invitada y qué contexto aporta la revista. Para las afirmaciones de salud buscaremos fuentes con competencia en el tema y haremos visible quién revisa la pieza cuando intervenga una profesional. Dos personas pueden describir experiencias opuestas y ambas aportar algo a la lectura.</p>
+            <p>También habrá recomendaciones. Si hablamos de un mazo, nos interesa mostrar cómo se lee, qué tamaño tiene y si su guía ayuda a una principiante. Si una compra puede dejar comisión, lo diremos junto al enlace. La utilidad de la reseña está en que puedas tomar tu propia decisión, compres o sigas leyendo.</p>
+            <blockquote><p>Pregunta de lectura · ¿Qué parte puedo comprobar? ¿Qué parte pertenece a la experiencia de quien habla?</p></blockquote>
+          </section>
+
+          <!-- Sección del artículo. El identificador del título enlaza con el índice. -->
+          <section aria-labelledby="seccion-3">
+            <h2 id="seccion-3">Una conversación que continúa</h2>
+            <p>Una revista mejora cuando las lectoras encuentran una pregunta que la redacción pasó por alto. Tal vez llegaste al yoga por el movimiento y te quedaste por la gente que conociste en clase. Quizá usas el horóscopo como una pausa en la semana y tienes otra manera de decidir sobre tu trabajo. Esas diferencias merecen lugar. En las conversaciones que acompañen cada dossier queremos saber qué te sirvió, qué te dejó dudas y a quién deberíamos prestar oído.</p>
+            <p>Un encuentro de lectura puede empezar con algo pequeño. Tres personas miran la misma carta y describen detalles distintos. Una se fija en la puerta entreabierta, otra en la postura y otra en lo que queda fuera del dibujo. Si luego conversan con una ilustradora, descubren qué decisiones se tomaron al componerla. Mirar en compañía aumenta lo que podemos ver y deja espacio para disentir.</p>
+            <p>En temas íntimos importa cuánto eliges contar. Puedes participar con una pregunta general, pasar un turno o reservarte algo para hablarlo en privado. La confianza crece cuando hay motivos para volver y respeto por lo que prefieres guardar.</p>
+            <blockquote><p>Pregunta para un encuentro · ¿Qué práctica cambió de sentido para ti con el tiempo?</p></blockquote>
+          </section>
+
+          <!-- Sección del artículo. El identificador del título enlaza con el índice. -->
+          <section aria-labelledby="seccion-4">
+            <h2 id="seccion-4">Por dónde empezar</h2>
+            <p>Si te atraen las coincidencias, empieza por <strong>Casualizar</strong> y sigue con <strong>Ley de la Atracción</strong>. Lee las dos juntas y fíjate en lo que hacen con un deseo. Una propone escuchar, actuar e interpretar señales. La otra reúne una serie de ideas sobre pensamiento y resultados. Entre ambas aparece una pregunta que atraviesa esta edición: ¿cuánto podemos orientar lo que pasa y qué se escapa a nuestra intención?</p>
+            <p>Si te llaman las imágenes y los símbolos, abre primero <strong>Tarot</strong>. Practica con una sola carta: describe tres elementos antes de leer su nombre o consultar su interpretación. Luego prueba algo parecido con <strong>Horóscopo</strong>. Lee un texto sin ver el signo y observa qué frases te resultan familiares. Son dos maneras sencillas de ver cuánto de la lectura viene de la imagen o del texto y cuánto pones tú.</p>
+            <p>Si te interesa el cuerpo, pasa a <strong>Yoga</strong> o a <strong>Sexualidad</strong>. En ambas piezas importa poder preguntar sin vergüenza y escoger tu propio ritmo. Empieza por el asunto que te dé más curiosidad. Al terminar, apunta una pregunta que te gustaría encontrar en el próximo número. Ese es un buen modo de empezar a leer Spirita.</p>
+          </section>
+
+          <!-- Tarjeta de muestra. El README explica cómo sustituir la foto, los textos y el enlace comercial. -->
+          <section aria-labelledby="producto-relacionado">
+            <h2 id="producto-relacionado">Qué mirar antes de comprar</h2>
+            <div class="producto">
+              <!-- La ilustración es genérica y decorativa. Una foto real llevará un texto alternativo. -->
+              <img src="../../assets/imagenes/producto-muestra.svg" width="160" height="160" alt="" loading="lazy">
+              <div>
+                <p class="etiqueta">Producto de muestra</p>
+                <h3>Libro de introducción a la espiritualidad</h3>
+                <p>Busca una lectura que cite sus fuentes y explique de qué tradiciones habla. Una muestra del índice ayuda a decidir si vale la pena seguir.</p>
+                <!-- Usa un enlace real con rel="sponsored" cuando se disponga del programa y el producto. -->
+                <p class="producto-estado">Enlace de afiliación pendiente</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Las lecturas relacionadas llevan a artículos que amplían este tema. -->
+          <section class="relacionados" aria-labelledby="relacionados">
+            <h2 id="relacionados">Sigue leyendo</h2>
+            <ul>
+              <li><a href="../../articulos/casualizacion/">Casualización: qué propone Parise en Casualizar</a></li>
+              <li><a href="../../articulos/tarot/">Tarot para principiantes: cómo leer y elegir un mazo</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Pie compartido con el acceso al criterio editorial y de afiliación. -->
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <a class="marca" href="../../" aria-label="Spirita, inicio">
+        <img src="../../assets/imagenes/ojo-spirita.svg" width="32" height="32" alt="">
+        <span>SPIRITA</span>
+      </a>
+      <a href="../../sobre/#afiliacion">Cómo elegimos qué recomendar</a>
+    </div>
+  </footer>
+</body>
+</html>
