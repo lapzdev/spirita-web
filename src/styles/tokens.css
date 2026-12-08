@@ -83,7 +83,6 @@
     --boton-fondo-hover: color-mix(in srgb, var(--oro), white 8%);
     /* Filete de la tarjeta de producto: lavanda/violeta, nunca oro (guía §5.5) */
     --comercial: var(--lavanda);
-    --fondo-translucido: rgb(23 21 43 / 92%);
   }
 
   /* Modo Papel: lectura larga de día y modo por defecto del panel. */
@@ -104,7 +103,6 @@
     --boton-texto: var(--papel);
     --boton-fondo-hover: color-mix(in srgb, var(--violeta-tinta), white 8%);
     --comercial: var(--violeta-tinta);
-    --fondo-translucido: rgb(246 241 230 / 92%);
   }
 
   /* Sin elección guardada, se sigue la preferencia del sistema (guía §2.3). */
@@ -126,8 +124,7 @@
       --boton-texto: var(--papel);
       --boton-fondo-hover: color-mix(in srgb, var(--violeta-tinta), white 8%);
       --comercial: var(--violeta-tinta);
-        --fondo-translucido: rgb(246 241 230 / 92%);
-    }
+        }
   }
 
   /* Movimiento reducido: sin desplazamientos y cambios de color instantáneos (guía §8). */

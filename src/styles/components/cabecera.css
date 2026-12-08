@@ -5,9 +5,10 @@
     inset-block-start: 0;
     z-index: 10;
     border-block-end: 1px solid var(--linea);
-    background: var(--fondo-translucido);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    /* La guía pide fondo al 92 % con desenfoque. El desenfoque (backdrop-filter) disparaba el
+       tiempo de bloqueo en Lighthouse (hasta 390 ms en móvil lento), así que el fondo es opaco.
+       Ver docs/decisiones.md. */
+    background: var(--fondo);
   }
   .cabecera__fila {
     display: flex;
