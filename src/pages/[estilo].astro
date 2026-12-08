@@ -1,0 +1,616 @@
+---
+/**
+ * Página de estilo /_estilo/ (BUILD.md §14, fase 0). No se indexa.
+ * Muestra tipografía, color, botones, tarjetas, tarjeta de producto, bloques del artículo
+ * y formularios, en modo Noche y Papel. Es la referencia para que Dirección artística dé
+ * el visto bueno y para comprobar con axe que todo pasa AA.
+ *
+ * Astro ignora los archivos de src/pages que empiezan por «_», así que la ruta /_estilo/
+ * se genera con un parámetro dinámico.
+ */
+import Base from '@/layouts/Base.astro';
+import Seccion from '@/components/estilo/Seccion.astro';
+import Muestra from '@/components/estilo/Muestra.astro';
+import Glifo from '@/components/marca/Glifo.astro';
+import Ojo from '@/components/marca/Ojo.astro';
+import Icono from '@/components/public/Icono.astro';
+import Boton from '@/components/public/Boton.astro';
+import Antetitulo from '@/components/public/Antetitulo.astro';
+import Firma from '@/components/public/Firma.astro';
+import Ruta from '@/components/public/Ruta.astro';
+import Campo from '@/components/public/Campo.astro';
+import Casilla from '@/components/public/Casilla.astro';
+import Boletin from '@/components/public/Boletin.astro';
+import TarjetaArticulo from '@/components/public/TarjetaArticulo.astro';
+import TarjetaPilar from '@/components/public/TarjetaPilar.astro';
+import TarjetaProducto from '@/components/public/TarjetaProducto.astro';
+import Destacado from '@/components/public/Destacado.astro';
+import Lente from '@/components/article/Lente.astro';
+import Nota from '@/components/article/Nota.astro';
+import Cita from '@/components/article/Cita.astro';
+import CitaDestacada from '@/components/article/CitaDestacada.astro';
+import ParaLlevarte from '@/components/article/ParaLlevarte.astro';
+import Separador from '@/components/article/Separador.astro';
+import Indice from '@/components/article/Indice.astro';
+import ImagenArticulo from '@/components/article/ImagenArticulo.astro';
+import Embed from '@/components/article/Embed.astro';
+import AvisoAdulto from '@/components/article/AvisoAdulto.astro';
+import Fuentes from '@/components/article/Fuentes.astro';
+import ChipEstado from '@/components/panel/ChipEstado.astro';
+import { NOMBRES_ESTADO, type EstadoArticulo } from '@/lib/estados';
+import { PILARES } from '@/lib/marca/pilares';
+import { PALETA, PARES } from '@/lib/tema/paleta';
+import { formatearRatio, minimoAA, ratioContraste } from '@/lib/tema/contraste';
+import { ARTICULOS_MUESTRA, urlMuestra } from '@/lib/muestras';
+import productoMuestra from '@/assets/muestras/producto-muestra.svg';
+
+export function getStaticPaths() {
+  return [{ params: { estilo: '_estilo' } }];
+}
+
+const [principal, ...resto] = ARTICULOS_MUESTRA as [(typeof ARTICULOS_MUESTRA)[number], ...typeof ARTICULOS_MUESTRA];
+const tarot = principal;
+const buscar = (slug: string) => ARTICULOS_MUESTRA.find((a) => a.slug === slug);
+const sexualidad = buscar('sexualidad-consciente') ?? principal;
+const horoscopo = buscar('horoscopo');
+const yoga = buscar('yoga');
+
+const tokensSemanticos = ['fondo', 'superficie', 'superficie-2', 'texto', 'texto-2', 'acento', 'enlace', 'foco', 'aviso', 'linea', 'borde-campo', 'boton-fondo', 'comercial'];
+
+const escalaTipo = [
+  { token: '--t-display', muestra: 'Aprender a mirar', estilo: 'font: 300 var(--t-display)/1 var(--f-lectura); letter-spacing: -.02em', uso: 'Titular de portada · Spectral 300' },
+  { token: '--t-h1', muestra: 'Lo que leemos en los astros', estilo: 'font: 400 var(--t-h1)/1.05 var(--f-lectura); letter-spacing: -.015em', uso: 'Título de artículo · Spectral 400' },
+  { token: '--t-h2', muestra: 'Describe, pregunta, contrasta', estilo: 'font: 500 var(--t-h2)/1.15 var(--f-lectura)', uso: 'Subtítulos y títulos de bloque · Spectral 500' },
+  { token: '--t-h3', muestra: 'Entrar a yoga por primera vez', estilo: 'font: 500 var(--t-h3)/1.25 var(--f-lectura)', uso: 'Títulos de tarjeta · Spectral 500' },
+  { token: '--t-entradilla', muestra: 'Una guía para leer los símbolos sin prisa y elegir tu primer mazo con criterio propio.', estilo: 'font: italic 400 var(--t-entradilla)/1.45 var(--f-lectura)', uso: 'Entradilla · Spectral 400 cursiva' },
+  { token: '--t-cuerpo', muestra: 'Antes de memorizar significados, puedes aprender mucho del tarot haciendo algo sencillo: mirar. ¿Qué pasa en la escena, hacia dónde se mueve la figura y qué parte te llama primero?', estilo: 'font: 400 var(--t-cuerpo)/1.7 var(--f-lectura)', uso: 'Lectura · Spectral 400, 18–20 px' },
+  { token: '--t-ui', muestra: 'Suscribirme · Buscar · Leer', estilo: 'font: 500 var(--t-ui)/1.4 var(--f-ui)', uso: 'Botones y navegación · Jost 500' },
+  { token: '--t-meta', muestra: 'Por Redacción Spirita · 7 de diciembre de 2026 · 8 min de lectura', estilo: 'font: 400 var(--t-meta)/1.45 var(--f-ui)', uso: 'Firma, fecha, créditos · Jost 400' },
+  { token: '--t-antetitulo', muestra: 'Misterio · Guía', estilo: 'font: 600 var(--t-antetitulo)/1.3 var(--f-ui); letter-spacing: .16em; text-transform: uppercase', uso: 'Antetítulos y etiquetas · Jost 600' },
+  { token: '--t-marca', muestra: 'Spirita', estilo: 'font: 500 var(--t-marca)/1 var(--f-ui); letter-spacing: .32em; text-transform: uppercase', uso: 'Marca · Jost 500' },
+];
+
+const espacios = ['--e-1', '--e-2', '--e-3', '--e-4', '--e-5', '--e-6', '--e-7', '--e-8', '--e-9', '--e-10'];
+const estados = Object.keys(NOMBRES_ESTADO) as EstadoArticulo[];
+const seccionesIndice = [
+  { id: 'muestra-escena', texto: 'Empieza por la escena' },
+  { id: 'muestra-historia', texto: 'Antes de que fuera un oráculo' },
+  { id: 'muestra-mazo', texto: 'Elegir el primer mazo' },
+];
+const fuentesMuestra = [
+  { tipo: 'investigacion' as const, texto: 'The Met · The World in Play: historia y mazos del siglo XV', url: 'https://www.metmuseum.org/exhibitions/listings/2016/world-in-play/exhibition-galleries' },
+  { tipo: 'tradicion' as const, texto: 'Waite y Pamela Colman Smith · The Illustrated Key to the Tarot', url: 'https://www.gutenberg.org/ebooks/43548' },
+];
+---
+
+<Base titulo="Página de estilo" descripcion="Sistema visual «Signos · Almanaque nocturno» de Revista Spirita." indexar={false}>
+  <div class="contenedor estilo">
+    <header class="estilo__intro">
+      <p class="antetitulo"><Glifo pilar="ojo" tamano={16} /> Fase 0 · Sistema visual</p>
+      <h1>Signos · Almanaque nocturno</h1>
+      <p class="estilo__entradilla">
+        Referencia viva de DIRECCION-ARTISTICA.md. Cambia de modo con el botón de la cabecera; los bloques
+        marcados «Modo Noche / Modo Papel» se ven en los dos a la vez. Los textos de muestra salen de los
+        artículos actuales de Spirita.
+      </p>
+      <nav aria-label="Secciones de la página de estilo">
+        <ol class="estilo__secciones">
+          <li><a href="#color">Color</a></li>
+          <li><a href="#tipografia">Tipografía</a></li>
+          <li><a href="#espacio">Espacio y rejilla</a></li>
+          <li><a href="#marca">Marca, glifos e iconos</a></li>
+          <li><a href="#botones">Botones y enlaces</a></li>
+          <li><a href="#formularios">Formularios</a></li>
+          <li><a href="#tarjetas">Tarjetas</a></li>
+          <li><a href="#portada">Piezas de portada</a></li>
+          <li><a href="#articulo">Artículo</a></li>
+          <li><a href="#bloques">Bloques en los dos modos</a></li>
+          <li><a href="#panel">Panel</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <!-- 01 · Color -->
+    <Seccion id="color" numero="01" titulo="Color" referencia="Guía §2 · 80 % fondo, 15 % texto, 5 % acentos">
+      <h3>Paleta</h3>
+      <ul class="estilo__paleta">
+        {
+          Object.entries(PALETA).map(([nombre, valor]) => (
+            <li>
+              <span class="estilo__muestra-color" style={`background:${valor}`} />
+              <code>--{nombre}</code>
+              <span class="meta">{valor.toUpperCase()}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3>Tokens semánticos</h3>
+      <p class="estilo__nota">Los componentes solo usan estos nombres. Cada modo les da su valor.</p>
+      <Muestra>
+        {() => (
+          <ul class="estilo__tokens">
+            {tokensSemanticos.map((t) => (
+              <li>
+                <span class="estilo__muestra-color" style={`background:var(--${t})`} />
+                <code>--{t}</code>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Muestra>
+
+      <h3>Contraste (calculado en el build)</h3>
+      <div class="estilo__tabla-envoltorio">
+        <table class="estilo__tabla">
+          <caption class="solo-lectores">Pares de color de la guía con su ratio de contraste WCAG</caption>
+          <thead>
+            <tr><th scope="col">Muestra</th><th scope="col">Par</th><th scope="col">Ratio</th><th scope="col">Mínimo</th><th scope="col">Uso permitido</th></tr>
+          </thead>
+          <tbody>
+            {
+              PARES.map((par) => {
+                const ratio = ratioContraste(par.texto, par.fondo);
+                const minimo = minimoAA(par.uso);
+                return (
+                  <tr>
+                    <td>
+                      {par.uso === 'texto' ? (
+                        <span class="estilo__par" style={`color:${par.texto};background:${par.fondo};border-color:${par.texto}`}>
+                          Aa
+                        </span>
+                      ) : (
+                        <span class="estilo__par" style={`background:${par.fondo};border-color:${par.texto}`} />
+                      )}
+                    </td>
+                    <th scope="row">{par.nombre}</th>
+                    <td>{formatearRatio(ratio)}:1</td>
+                    <td>
+                      {ratio >= minimo ? 'Pasa' : 'NO PASA'} ({formatearRatio(minimo)})
+                    </td>
+                    <td>{par.permitido}</td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+    </Seccion>
+
+    <!-- 02 · Tipografía -->
+    <Seccion id="tipografia" numero="02" titulo="Tipografía" referencia="Guía §3 · Spectral para leer, Jost para la interfaz">
+      <dl class="estilo__tipos">
+        {
+          escalaTipo.map((t) => (
+            <div>
+              <dt>
+                <code>{t.token}</code>
+                <span class="meta">{t.uso}</span>
+              </dt>
+              <dd style={t.estilo}>{t.muestra}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <h3>Capitular y medida de lectura</h3>
+      <div class="prosa estilo__prosa-muestra">
+        <p>
+          Una mujer sostiene una balanza. Un personaje se aleja dejando copas detrás. Una mano sale de una nube para
+          ofrecer una moneda. Antes de memorizar significados, puedes aprender mucho del tarot haciendo algo sencillo:
+          mirar. ¿Qué pasa en la escena, hacia dónde se mueve la figura y qué parte te llama primero?
+        </p>
+        <p>
+          Un mazo puede ser una obra ilustrada, un juego, un recurso narrativo y, en determinadas tradiciones, un
+          instrumento de adivinación. Esos usos tienen historias diferentes. Cifras de estilo antiguo en la lectura:
+          1450, 1909, 2026.
+        </p>
+      </div>
+    </Seccion>
+
+    <!-- 03 · Espacio -->
+    <Seccion id="espacio" numero="03" titulo="Espacio y rejilla" referencia="Guía §4 · base de 4 px · 4, 8 y 12 columnas · 80rem / 38rem">
+      <ul class="estilo__espacios">
+        {
+          espacios.map((e) => (
+            <li>
+              <code>{e}</code>
+              <span class="estilo__barra" style={`inline-size:var(${e})`} />
+            </li>
+          ))
+        }
+      </ul>
+      <div class="rejilla estilo__rejilla" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, i) => <span>{i + 1}</span>)}
+      </div>
+      <p class="estilo__nota">Radios: <code>--r-1</code> (2 px) en botones, campos y chips; <code>--r-arco</code> para el marco del destacado.</p>
+    </Seccion>
+
+    <!-- 04 · Marca -->
+    <Seccion id="marca" numero="04" titulo="Marca, glifos e iconos" referencia="Guía §6 · trazo 1,5 px, extremos redondeados, currentColor">
+      <div class="estilo__marca">
+        <Ojo tamano={96} />
+        <span class="marca__nombre estilo__marca-nombre">Spirita</span>
+      </div>
+      <p class="estilo__nota">
+        Glifos de los pilares: propuesta dibujada a partir de la descripción de la guía §6.1, pendiente de que
+        Dirección artística los redibuje.
+      </p>
+      <ul class="estilo__glifos">
+        {
+          PILARES.map((p) => (
+            <li>
+              <span class="estilo__glifos-tamanos">
+                <Glifo pilar={p.slug} tamano={48} />
+                <Glifo pilar={p.slug} tamano={24} />
+                <Glifo pilar={p.slug} tamano={16} />
+              </span>
+              <span>{p.nombre}</span>
+            </li>
+          ))
+        }
+        <li>
+          <span class="estilo__glifos-tamanos">
+            <Glifo pilar="ojo" tamano={48} />
+            <Glifo pilar="ojo" tamano={24} />
+            <Glifo pilar="ojo" tamano={16} />
+          </span>
+          <span>Secciones rotativas</span>
+        </li>
+      </ul>
+      <ul class="estilo__iconos">
+        {
+          (['buscar', 'sol', 'luna', 'saliente', 'info', 'ojo', 'mano', 'reloj', 'desplegar', 'enlace', 'reproducir'] as const).map((n) => (
+            <li>
+              <Icono nombre={n} tamano={24} />
+              <code>{n}</code>
+            </li>
+          ))
+        }
+      </ul>
+    </Seccion>
+
+    <!-- 05 · Botones -->
+    <Seccion id="botones" numero="05" titulo="Botones y enlaces" referencia="Guía §5.6 · un solo botón principal por vista">
+      <Muestra>
+        {() => (
+          <div class="estilo__fila">
+            <Boton variante="principal">Suscribirme</Boton>
+            <Boton variante="secundario">Leer</Boton>
+            <Boton variante="secundario">
+              Ver en Hotmart <Icono nombre="saliente" />
+            </Boton>
+            <p>
+              Enlace de texto en el cuerpo: <a href="#botones">cómo distinguimos tradición e investigación</a>.
+            </p>
+          </div>
+        )}
+      </Muestra>
+    </Seccion>
+
+    <!-- 06 · Formularios -->
+    <Seccion id="formularios" numero="06" titulo="Formularios" referencia="Guía §5.7 · etiqueta visible, error en texto, nunca solo color">
+      <Muestra>
+        {(tema: string) => (
+          <form class="estilo__formulario" action="#formularios" method="get">
+            <Campo id={`nombre-${tema}`} etiqueta="Nombre" autocompletar="name" ayuda="Como quieras que te llamemos." />
+            <Campo
+              id={`correo-${tema}`}
+              etiqueta="Correo electrónico"
+              tipo="email"
+              requerido
+              autocompletar="email"
+              valor="hola@"
+              error="Escribe un correo completo, por ejemplo nombre@dominio.com."
+            />
+            <Casilla id={`acepto-${tema}`}>
+              He leído la <a href="/legal/privacidad/">política de privacidad</a>.
+            </Casilla>
+          </form>
+        )}
+      </Muestra>
+      <Boletin id="boletin-estilo" />
+    </Seccion>
+
+    <!-- 07 · Tarjetas -->
+    <Seccion id="tarjetas" numero="07" titulo="Tarjetas de artículo" referencia="Guía §5.3 · sin caja: imagen, filete y texto">
+      <div class="estilo__tarjetas">
+        {resto.slice(0, 3).map((a) => (
+          <TarjetaArticulo titulo={a.titulo} href={urlMuestra(a)} pilar={a.pilar} tipo={a.tipo} entradilla={a.entradilla} autor={a.autor} minutos={a.minutos} imagen={a.imagen} alt={a.alt} />
+        ))}
+      </div>
+      <h3>Variantes</h3>
+      <div class="estilo__variantes">
+        <TarjetaArticulo variante="grande" titulo={tarot.titulo} href={urlMuestra(tarot)} pilar={tarot.pilar} tipo={tarot.tipo} entradilla={tarot.entradilla} autor={tarot.autor} minutos={tarot.minutos} imagen={tarot.imagen} alt={tarot.alt} />
+        <div class="estilo__variantes-col">
+          <TarjetaArticulo variante="horizontal" titulo={sexualidad.titulo} href={urlMuestra(sexualidad)} pilar={sexualidad.pilar} tipo={sexualidad.tipo} entradilla={sexualidad.entradilla} minutos={sexualidad.minutos} imagen={sexualidad.imagen} alt={sexualidad.alt} />
+          {horoscopo && <TarjetaArticulo variante="texto" numero={1} titulo={horoscopo.titulo} href={urlMuestra(horoscopo)} pilar={horoscopo.pilar} tipo={horoscopo.tipo} autor={horoscopo.autor} minutos={horoscopo.minutos} />}
+        </div>
+        {yoga && <TarjetaArticulo variante="vertical" titulo={yoga.titulo} href={urlMuestra(yoga)} pilar={yoga.pilar} tipo={yoga.tipo} imagen={yoga.imagen} alt={yoga.alt} minutos={yoga.minutos} />}
+      </div>
+    </Seccion>
+
+    <!-- 08 · Portada -->
+    <Seccion id="portada" numero="08" titulo="Piezas de portada" referencia="Guía §5.2 · destacado 7/5, «En este número», los siete pilares">
+      <Destacado nivel="h2" titulo={tarot.titulo} href={urlMuestra(tarot)} pilar={tarot.pilar} tipo={tarot.tipo} entradilla={tarot.entradilla} autor={tarot.autor} minutos={tarot.minutos} imagen={tarot.imagen} alt={tarot.alt} />
+      <h3 class="antetitulo">En este número</h3>
+      <div class="estilo__numero">
+        {resto.slice(0, 3).map((a, i) => (
+          <TarjetaArticulo variante="texto" numero={i + 1} titulo={a.titulo} href={urlMuestra(a)} pilar={a.pilar} tipo={a.tipo} entradilla={a.entradilla} autor={a.autor} />
+        ))}
+      </div>
+      <h3 class="antetitulo">Los siete pilares</h3>
+      <ul class="rejilla-pilares">
+        {PILARES.map((p) => <li><TarjetaPilar pilar={p} /></li>)}
+      </ul>
+    </Seccion>
+
+    <!-- 09 · Artículo -->
+    <Seccion id="articulo" numero="09" titulo="Artículo" referencia="BUILD.md §7 · guía §5.4 · orden fijo">
+      <div class="estilo__articulo">
+        <header class="articulo-cabecera">
+          <Ruta pasos={[{ texto: 'Inicio', href: '/' }, { texto: 'Misterio', href: '/misterio/' }]} />
+          <Antetitulo pilar="misterio" tipo="Guía" tamanoGlifo={16} enlazar />
+          <h3 class="estilo__h1-muestra">{tarot.titulo}</h3>
+          <p class="articulo-cabecera__entradilla">{tarot.entradilla}</p>
+          <hr class="articulo-cabecera__filete" />
+          <Firma autor="Redacción Spirita" href="/autores/redaccion-spirita/" iniciales="RS" avatar publicado={new Date('2026-12-07T10:00:00Z')} actualizado={new Date('2026-12-08T10:00:00Z')} minutos={8} />
+          <AvisoAdulto />
+        </header>
+        <ImagenArticulo principal imagen={tarot.imagen} alt={tarot.alt} credito={tarot.credito} creditoUrl={tarot.creditoUrl} />
+        <p class="estilo__nota">El aviso de contenido adulto solo aparece en artículos de Sexualidad; aquí se muestra para revisarlo.</p>
+
+        <div class="articulo-cuerpo">
+          <Indice id="indice-muestra" secciones={seccionesIndice} />
+          <div class="prosa">
+            <p>
+              Una mujer sostiene una balanza. Un personaje se aleja dejando copas detrás. Una mano sale de una nube para
+              ofrecer una moneda. Antes de memorizar significados, puedes aprender mucho del tarot haciendo algo
+              sencillo: <a href="#muestra-escena">mirar</a>.
+            </p>
+            <h4 id="muestra-escena" class="estilo__h2-muestra">Empieza por la escena</h4>
+            <p>
+              Escoge una carta con figuras. Durante un minuto evita buscar su definición. Di en voz alta tres
+              observaciones que cualquier persona pueda comprobar con la imagen delante.
+            </p>
+            <Lente tipo="experiencia">
+              <p>A veces reconocemos una preocupación en una imagen porque ya estaba presente y la carta nos ayuda a ponerle palabras.</p>
+            </Lente>
+            <Cita autor="Redacción Spirita" obra="Aprender a mirar una carta">Empieza por la escena. El significado aprendido puede esperar un minuto.</Cita>
+            <h4 id="muestra-historia" class="estilo__h2-muestra">Antes de que fuera un oráculo</h4>
+            <Lente tipo="investigacion">
+              <p>
+                En las cortes del norte de Italia del siglo XV se produjeron algunas de las barajas de tarot más
+                antiguas conservadas, entre ellas las asociadas a las familias Visconti y Sforza.
+              </p>
+            </Lente>
+            <Lente tipo="tradicion">
+              <p>Un mazo puede ser una obra ilustrada, un juego, un recurso narrativo y, en determinadas tradiciones, un instrumento de adivinación.</p>
+            </Lente>
+            <CitaDestacada>Una tarde con las cartas puede decirte más que una ficha de venta.</CitaDestacada>
+            <Separador />
+            <h4 id="muestra-mazo" class="estilo__h2-muestra">Elegir el primer mazo</h4>
+            <p>
+              Empieza por el tipo de imágenes que puedes leer con facilidad. Busca una muestra de varias cartas,
+              incluidas las de los palos.
+            </p>
+            <ul>
+              <li>Imágenes legibles.</li>
+              <li>Guía que puedas usar.</li>
+              <li>Tamaño cómodo y edición identificable.</li>
+            </ul>
+            <Nota titulo="Nota">
+              <p>Esto no sustituye la consulta con un profesional.</p>
+            </Nota>
+            <Embed servicio="YouTube" titulo="[PENDIENTE: vídeo de ejemplo]" url="https://www.youtube.com/" />
+
+            <ParaLlevarte id="llevarte-muestra" pilar="misterio">Fíjate en qué viste antes de recordar lo que te enseñaron a ver.</ParaLlevarte>
+            <Fuentes id="fuentes-muestra" fuentes={fuentesMuestra} />
+
+            <h4 class="estilo__h2-muestra">Si quieres ir más allá</h4>
+            <TarjetaProducto
+              nombre="Mazo Rider–Waite–Smith para empezar (producto de muestra)"
+              motivo="Te lo recomendamos si buscas una edición con escenas claras, un tamaño cómodo y una guía en español que puedas consultar mientras lees."
+              href="/ir/muestra/?a=tarot"
+              imagen={productoMuestra}
+              alt="Ilustración genérica de un producto"
+            />
+            <Boletin id="boletin-articulo" nivel="h3" titulo="Sigue leyendo Misterio" promesa="Cada domingo, una lectura de Misterio y otra sorpresa." />
+          </div>
+        </div>
+      </div>
+    </Seccion>
+
+    <!-- 10 · Bloques en los dos modos -->
+    <Seccion id="bloques" numero="10" titulo="Bloques del artículo en los dos modos" referencia="Guía §5.4 y §5.5">
+      <Muestra>
+        {(tema: string) => (
+          <div class="prosa estilo__bloques">
+            <Lente tipo="tradicion"><p>Un mazo puede ser una obra ilustrada, un juego y, en determinadas tradiciones, un instrumento de adivinación.</p></Lente>
+            <Nota><p>Esto no sustituye la consulta con un profesional.</p></Nota>
+            <AvisoAdulto />
+            <ParaLlevarte id={`llevarte-${tema}`} pilar="misterio">Fíjate en qué viste antes de recordar lo que te enseñaron a ver.</ParaLlevarte>
+            <TarjetaProducto
+              nombre="Producto de muestra"
+              motivo="Te lo recomendamos si buscas una edición con escenas claras y una guía en español."
+              href="/ir/muestra/?a=tarot"
+              imagen={productoMuestra}
+              alt="Ilustración genérica de un producto"
+            />
+          </div>
+        )}
+      </Muestra>
+    </Seccion>
+
+    <!-- 11 · Panel -->
+    <Seccion id="panel" numero="11" titulo="Panel: chips de estado" referencia="Guía §5.9 · el panel va siempre en modo Papel">
+      <Muestra soloPapel>
+        {() => (
+          <ul class="estilo__chips">
+            {estados.map((e) => <li><ChipEstado estado={e} /></li>)}
+          </ul>
+        )}
+      </Muestra>
+    </Seccion>
+  </div>
+</Base>
+
+<style>
+  .estilo { padding-block-end: var(--e-8); }
+  .estilo__intro {
+    display: grid;
+    gap: var(--e-4);
+    padding-block: var(--e-8) var(--e-6);
+  }
+  .estilo__intro h1 { font: 300 var(--t-display) / 1 var(--f-lectura); letter-spacing: -.02em; }
+  .estilo__entradilla {
+    max-inline-size: var(--lectura);
+    color: var(--texto-2);
+    font: italic 400 var(--t-entradilla) / 1.45 var(--f-lectura);
+  }
+  .estilo__secciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--e-5);
+    padding: 0;
+    list-style: none;
+    font-family: var(--f-ui);
+  }
+  .estilo__secciones a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+  .estilo__nota {
+    color: var(--texto-2);
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+  }
+  code { font: 400 .875rem / 1.4 ui-monospace, 'SF Mono', Menlo, monospace; }
+
+  .estilo__paleta,
+  .estilo__tokens {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--e-4);
+    padding: 0;
+    list-style: none;
+  }
+  .estilo__paleta li,
+  .estilo__tokens li { display: grid; gap: var(--e-1); }
+  .estilo__muestra-color {
+    block-size: 3.5rem;
+    border: 1px solid var(--linea);
+  }
+  .estilo__tabla-envoltorio { overflow-x: auto; }
+  .estilo__tabla {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+  }
+  .estilo__tabla th,
+  .estilo__tabla td {
+    padding: var(--e-2) var(--e-3);
+    border-block-end: 1px solid var(--linea);
+    text-align: start;
+    vertical-align: middle;
+  }
+  .estilo__tabla thead th { color: var(--acento); font-weight: 600; }
+  .estilo__tabla tbody th { font-weight: 500; }
+  .estilo__par {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 3rem;
+    block-size: 2rem;
+    border: 1px solid;
+    font: 500 1rem / 1 var(--f-ui);
+  }
+
+  .estilo__tipos { display: grid; gap: var(--e-6); }
+  .estilo__tipos > div {
+    display: grid;
+    gap: var(--e-2);
+    padding-block-end: var(--e-5);
+    border-block-end: 1px solid var(--linea);
+  }
+  .estilo__tipos dt { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-4); color: var(--texto-2); }
+  .estilo__tipos dt .meta { font: 400 var(--t-meta) / 1.45 var(--f-ui); }
+  .estilo__tipos dd { margin: 0; }
+  .estilo__prosa-muestra { margin-inline: 0; }
+
+  .estilo__espacios { display: grid; gap: var(--e-2); padding: 0; list-style: none; }
+  .estilo__espacios li { display: grid; grid-template-columns: 4rem 1fr; align-items: center; gap: var(--e-4); }
+  .estilo__barra { block-size: .75rem; background: var(--acento); }
+  .estilo__rejilla span {
+    padding-block: var(--e-4);
+    background: var(--superficie);
+    color: var(--texto-2);
+    font: 400 var(--t-meta) / 1 var(--f-ui);
+    text-align: center;
+  }
+  .estilo__rejilla span:nth-child(n + 5) { display: none; }
+  @media (min-width: 40rem) {
+    .estilo__rejilla span:nth-child(-n + 8) { display: block; }
+  }
+  @media (min-width: 64rem) {
+    .estilo__rejilla span:nth-child(n) { display: block; }
+  }
+
+  .estilo__marca { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-5); color: var(--acento); }
+  .estilo__marca-nombre { font-size: clamp(1.5rem, 6vw, 2.5rem); }
+  .estilo__glifos,
+  .estilo__iconos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--e-6) var(--e-4);
+    padding: 0;
+    list-style: none;
+    font: 500 var(--t-ui) / 1.4 var(--f-ui);
+  }
+  .estilo__glifos li,
+  .estilo__iconos li { display: grid; gap: var(--e-3); }
+  .estilo__glifos-tamanos { display: flex; align-items: end; gap: var(--e-4); color: var(--acento); }
+  .estilo__iconos { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
+
+  .estilo__fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4); }
+  .estilo__formulario { display: grid; gap: var(--e-5); }
+
+  .estilo__tarjetas,
+  .estilo__numero {
+    display: grid;
+    gap: var(--e-7) var(--medianil);
+  }
+  .estilo__variantes {
+    display: grid;
+    gap: var(--e-7) var(--medianil);
+  }
+  .estilo__variantes-col { display: grid; gap: var(--e-6); align-content: start; }
+  @media (min-width: 40rem) {
+    .estilo__tarjetas,
+    .estilo__numero { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {
+    .estilo__variantes { grid-template-columns: 6fr 4fr 2fr; }
+  }
+
+  /* En la página de estilo el H1 es el de la página: el título de muestra se ve como H1 sin serlo. */
+  .estilo__h1-muestra { font: 400 var(--t-h1) / 1.05 var(--f-lectura); letter-spacing: -.015em; }
+  .prosa .estilo__h2-muestra {
+    margin-block-start: var(--e-7);
+    padding-block-start: var(--e-4);
+    border-block-start: 1px solid var(--linea);
+    font: 500 var(--t-h2) / 1.15 var(--f-lectura);
+    counter-increment: seccion;
+  }
+  .prosa .estilo__h2-muestra::before {
+    content: counter(seccion, upper-roman);
+    display: block;
+    margin-block-end: var(--e-2);
+    color: var(--acento);
+    font: 600 var(--t-antetitulo) / 1.3 var(--f-ui);
+    letter-spacing: .16em;
+  }
+  .estilo__articulo { display: grid; gap: var(--e-6); }
+  .estilo__bloques { max-inline-size: none; }
+  .estilo__bloques > * + * { margin-block-start: var(--e-5); }
+  .estilo__chips { display: flex; flex-wrap: wrap; gap: var(--e-3); padding: 0; list-style: none; }
+</style>

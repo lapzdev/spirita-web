@@ -1,0 +1,32 @@
+/* Botones (guía §5.6): 44 px mínimo, Jost 500, radio de 2 px. */
+@layer componentes {
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e-2);
+    min-block-size: 44px;
+    padding: var(--e-2) var(--e-5);
+    border: 1px solid transparent;
+    border-radius: var(--r-1);
+    font: 500 var(--t-ui) / 1.4 var(--f-ui);
+    text-decoration: none;
+    transition: background-color var(--d-rapida) var(--curva), color var(--d-rapida) var(--curva),
+      border-color var(--d-rapida) var(--curva);
+  }
+
+  .boton--principal {
+    background: var(--boton-fondo);
+    color: var(--boton-texto);
+  }
+  .boton--principal:hover { background: var(--boton-fondo-hover); }
+
+  .boton--secundario {
+    border-color: currentColor;
+    background: transparent;
+    color: var(--texto);
+  }
+  .boton--secundario:hover { background: var(--superficie); }
+
+  .boton .icono { flex: none; }
+}

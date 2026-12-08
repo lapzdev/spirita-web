@@ -1,0 +1,28 @@
+---
+/**
+ * Índice del artículo generado de los H2. En móvil es un <details> desplegable;
+ * en escritorio queda fijo en la columna lateral y abierto.
+ * (La marca del H2 activo con IntersectionObserver llegará como mejora progresiva en la fase 1.)
+ */
+interface Props {
+  /** Prefijo de id, por si el bloque se repite en la página. */
+  id?: string;
+  secciones: { id: string; texto: string }[];
+}
+const { secciones, id = 'indice' } = Astro.props;
+---
+
+<nav class="indice" aria-labelledby={`${id}-titulo`}>
+  <details open>
+    <summary id={`${id}-titulo`}>En este artículo</summary>
+    <ol>
+      {
+        secciones.map((s) => (
+          <li>
+            <a href={`#${s.id}`}>{s.texto}</a>
+          </li>
+        ))
+      }
+    </ol>
+  </details>
+</nav>

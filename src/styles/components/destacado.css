@@ -1,0 +1,52 @@
+@layer componentes {
+  .destacado {
+    display: grid;
+    align-items: center;
+    gap: var(--e-7) var(--medianil);
+  }
+  .destacado__texto {
+    display: grid;
+    justify-items: start;
+    gap: var(--e-5);
+  }
+  .destacado__titular {
+    font: 300 var(--t-display) / 1 var(--f-lectura);
+    letter-spacing: -.02em;
+  }
+  .destacado__entradilla {
+    max-inline-size: 34rem;
+    color: var(--texto-2);
+    font: italic 400 var(--t-entradilla) / 1.45 var(--f-lectura);
+  }
+  .destacado__imagen {
+    inline-size: min(100%, 28rem);
+    margin-inline: auto;
+  }
+
+  /* Marco en arco de Signos: filete oro y la foto recortada con la misma forma. */
+  .marco-arco {
+    padding: var(--e-3);
+    border: 1px solid var(--acento);
+    border-radius: var(--r-arco);
+  }
+  .marco-arco img {
+    inline-size: 100%;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    border-radius: var(--r-arco);
+  }
+
+  @media (min-width: 64rem) {
+    .destacado { grid-template-columns: 7fr 5fr; }
+  }
+
+  /* Entrada lenta de la portada: fundido y 8 px de desplazamiento (guía §8). */
+  @media (prefers-reduced-motion: no-preference) {
+    .destacado__texto,
+    .destacado__imagen { animation: entrada var(--d-lenta) var(--curva) both; }
+    .destacado__imagen { animation-delay: 80ms; }
+  }
+  @keyframes entrada {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+}

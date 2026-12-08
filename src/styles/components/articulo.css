@@ -1,0 +1,282 @@
+/*
+  Artículo (guía §5.4, BUILD.md §7).
+  Escritorio: índice en columnas 1–3, cuerpo en 4–10 y 11–12 libre para la cita destacada.
+*/
+@layer componentes {
+  /* Cabecera centrada sobre la columna de lectura. */
+  .articulo-cabecera {
+    display: grid;
+    justify-items: center;
+    gap: var(--e-4);
+    max-inline-size: 48rem;
+    margin-inline: auto;
+    padding-block: var(--e-7) var(--e-6);
+    text-align: center;
+  }
+  .articulo-cabecera .antetitulo,
+  .articulo-cabecera .firma,
+  .articulo-cabecera .firma__datos,
+  .articulo-cabecera .ruta ol { justify-content: center; }
+  .articulo-cabecera h1 { font: 400 var(--t-h1) / 1.05 var(--f-lectura); letter-spacing: -.015em; }
+  .articulo-cabecera__entradilla {
+    color: var(--texto-2);
+    font: italic 400 var(--t-entradilla) / 1.45 var(--f-lectura);
+  }
+  /* Filete corto de 48 px en oro entre entradilla y firma. */
+  .articulo-cabecera__filete {
+    inline-size: 48px;
+    block-size: 0;
+    margin: 0;
+    border: 0;
+    border-block-start: 1px solid var(--acento);
+  }
+
+  /* Rejilla del cuerpo. */
+  .articulo-cuerpo {
+    display: grid;
+    gap: var(--e-6) var(--medianil);
+  }
+  @media (min-width: 64rem) {
+    .articulo-cuerpo { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .articulo-cuerpo > .indice { grid-column: 1 / 4; }
+    .articulo-cuerpo > .prosa { grid-column: 4 / 11; }
+    .indice { position: sticky; inset-block-start: 6rem; align-self: start; }
+  }
+
+  /* Índice. */
+  .indice details {
+    border-block: 1px solid var(--linea);
+    font-family: var(--f-ui);
+  }
+  .indice summary {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    color: var(--acento);
+    font: 600 var(--t-antetitulo) / 1.3 var(--f-ui);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .indice ol {
+    margin: 0 0 var(--e-4);
+    padding: 0;
+    list-style: none;
+    counter-reset: indice;
+  }
+  .indice li { counter-increment: indice; }
+  .indice a {
+    display: flex;
+    gap: var(--e-2);
+    padding-block: var(--e-2);
+    padding-inline-start: var(--e-3);
+    border-inline-start: 2px solid transparent;
+    color: var(--texto-2);
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+    text-decoration: none;
+  }
+  .indice a::before {
+    content: counter(indice, upper-roman) '.';
+    min-inline-size: 2.5ch;
+    color: var(--acento);
+  }
+  .indice a:hover,
+  .indice a[aria-current="true"] {
+    border-inline-start-color: var(--acento);
+    color: var(--texto);
+  }
+
+  /* Prosa: columna de lectura de 38rem. */
+  .prosa {
+    max-inline-size: var(--lectura);
+    counter-reset: seccion;
+  }
+  .prosa > * + * { margin-block-start: 1em; }
+
+  /* Capitular del primer párrafo: Spectral 300, tres líneas, en acento. */
+  .prosa > p:first-of-type::first-letter {
+    float: left;
+    margin: .08em .08em 0 0;
+    color: var(--acento);
+    font-weight: 300;
+    font-size: 3.4em;
+    line-height: .85;
+  }
+  @supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+    .prosa > p:first-of-type::first-letter {
+      float: none;
+      margin: 0 .1em 0 0;
+      font-size: inherit;
+      line-height: inherit;
+      -webkit-initial-letter: 3;
+      initial-letter: 3;
+    }
+  }
+
+  /* H2 con número romano en Jost oro y filete a todo el ancho de la columna. */
+  .prosa > h2 {
+    margin-block-start: var(--e-7);
+    padding-block-start: var(--e-4);
+    border-block-start: 1px solid var(--linea);
+    counter-increment: seccion;
+  }
+  .prosa > h2::before {
+    content: counter(seccion, upper-roman);
+    display: block;
+    margin-block-end: var(--e-2);
+    color: var(--acento);
+    font: 600 var(--t-antetitulo) / 1.3 var(--f-ui);
+    letter-spacing: .16em;
+  }
+  .prosa > h3 { margin-block-start: var(--e-6); }
+  .prosa > .para-llevarte,
+  .prosa > .fuentes,
+  .prosa > .producto,
+  .prosa > .boletin { margin-block-start: var(--e-7); }
+  .prosa ul, .prosa ol { padding-inline-start: 1.25em; }
+  .prosa li + li { margin-block-start: .4em; }
+
+  /* Lente y Nota: filete izquierdo de 2 px, fondo de superficie. */
+  .lente {
+    display: grid;
+    gap: var(--e-2);
+    padding: var(--e-4) var(--e-5);
+    border-inline-start: 2px solid var(--acento);
+    background: var(--superficie);
+  }
+  .prosa > .lente { margin-block: var(--e-6); }
+  .lente__etiqueta { gap: var(--e-2); }
+  .lente__cuerpo > * + * { margin-block-start: .75em; }
+  .nota { border-inline-start-color: var(--aviso); }
+  .nota .lente__etiqueta { color: var(--texto); }
+  .nota .lente__etiqueta .icono { color: var(--aviso); }
+
+  /* Aviso de contenido adulto: filete coral fino, icono, sin muro. */
+  .aviso-adulto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e-2);
+    padding: var(--e-2) var(--e-4);
+    border: 1px solid var(--aviso);
+    color: var(--texto);
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+  }
+  .aviso-adulto .icono { flex: none; color: var(--aviso); }
+
+  /* Cita con atribución. */
+  .cita blockquote {
+    margin: 0;
+    padding-inline-start: var(--e-5);
+    border-inline-start: 1px solid var(--linea);
+    font-style: italic;
+  }
+  .cita blockquote p::before { content: '«'; }
+  .cita blockquote p::after { content: '»'; }
+  .cita figcaption {
+    margin-block-start: var(--e-2);
+    padding-inline-start: var(--e-5);
+    color: var(--texto-2);
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+  }
+
+  /* Cita destacada: Spectral 300 cursiva, comillas grandes colgadas en oro. */
+  .cita-destacada {
+    position: relative;
+    margin-block: var(--e-7);
+    padding-inline-start: var(--e-6);
+    font: italic 300 var(--t-h2) / 1.25 var(--f-lectura);
+  }
+  .cita-destacada::before {
+    content: '«';
+    position: absolute;
+    inset-inline-start: -.1em;
+    inset-block-start: -.2em;
+    color: var(--acento);
+    font-size: 2.5em;
+    line-height: 1;
+  }
+  @media (min-width: 64rem) {
+    /* En escritorio sale hacia las columnas 11–12. */
+    .prosa > .cita-destacada { margin-inline-end: calc(-1 * (100% / 7 * 2)); }
+  }
+
+  /* Para llevarte. */
+  .para-llevarte {
+    display: grid;
+    justify-items: center;
+    gap: var(--e-3);
+    padding-block: var(--e-6);
+    border-block: 1px solid var(--linea);
+    color: var(--acento);
+    text-align: center;
+  }
+  .para-llevarte__frase {
+    max-inline-size: 32rem;
+    color: var(--texto);
+    font: italic 400 var(--t-h3) / 1.4 var(--f-lectura);
+  }
+
+  /* Separador ornamental. */
+  .separador {
+    display: flex;
+    justify-content: center;
+    margin-block: var(--e-6);
+    color: var(--acento);
+  }
+
+  /* Imagen del cuerpo e imagen principal (21:9 en escritorio, 4:3 en móvil). */
+  .imagen-articulo img { inline-size: 100%; }
+  .imagen-articulo--principal img { aspect-ratio: 4 / 3; object-fit: cover; }
+  @media (min-width: 64rem) {
+    .imagen-articulo--principal img { aspect-ratio: 21 / 9; }
+  }
+  .imagen-articulo figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--e-2) var(--e-4);
+    margin-block-start: var(--e-2);
+    color: var(--texto-2);
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+  }
+  .imagen-articulo__credito { margin-inline-start: auto; }
+  .imagen-articulo__credito a { color: inherit; }
+
+  /* Embed con fachada. */
+  .embed__fachada {
+    display: flex;
+    align-items: center;
+    gap: var(--e-4);
+    min-block-size: 8rem;
+    padding: var(--e-5);
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .embed__boton {
+    display: grid;
+    place-items: center;
+    inline-size: 56px;
+    block-size: 56px;
+    flex: none;
+    border: 1px solid var(--acento);
+    border-radius: 50%;
+    color: var(--acento);
+  }
+  .embed__texto { display: grid; gap: var(--e-1); }
+  .embed__titulo { font: 500 var(--t-h3) / 1.25 var(--f-lectura); }
+  .embed__texto .meta { color: var(--texto-2); font: 400 var(--t-meta) / 1.45 var(--f-ui); }
+  .embed__fachada:hover .embed__titulo { text-decoration: underline; }
+
+  /* Fuentes y lecturas. */
+  .fuentes { display: grid; gap: var(--e-3); }
+  .fuentes h3 { margin-block-start: var(--e-3); }
+  .fuentes ul {
+    margin: 0;
+    padding-inline-start: 1.25em;
+    font-size: 1.0625rem;
+  }
+  .fuentes li + li { margin-block-start: .4em; }
+}

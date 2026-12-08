@@ -1,5 +1,12 @@
 # Spirita Web
 
+> **Nueva web en construcción.** Este repositorio contiene dos cosas a la vez:
+>
+> 1. La **web estática actual** (`index.html`, `articulos/`, `sobre/`, `assets/`), descrita más abajo. No se toca hasta que la nueva esté aprobada.
+> 2. La **nueva web en Astro** (`src/`, `public/`, `package.json`), que se construye por fases según [`BUILD.md`](BUILD.md) y [`DIRECCION-ARTISTICA.md`](DIRECCION-ARTISTICA.md). Las decisiones de cada fase están en [`docs/decisiones.md`](docs/decisiones.md) y la puesta en marcha en [`docs/operacion.md`](docs/operacion.md).
+>
+> Para ver la nueva web en local: `npm ci && npm run dev` y abre `http://localhost:4321/_estilo/`.
+
 **Spirita** es una revista digital en español sobre espiritualidad, cuerpo e intimidad. Publica lecturas sobre tarot, astrología y otras tradiciones, guías para explorar el yoga y conversaciones sobre sexualidad consciente. Está pensada principalmente para mujeres adultas que quieren leer con curiosidad y formarse su propio criterio.
 
 La visión es crecer como revista y comunidad, con más firmas, entrevistas, un boletín y encuentros. Las guías de compra pueden sostener parte del proyecto mediante afiliación. La voz es curiosa, cercana y precisa. Distingue entre lo que dice una tradición, lo que alguien cuenta desde su experiencia y lo que estudia una investigación.

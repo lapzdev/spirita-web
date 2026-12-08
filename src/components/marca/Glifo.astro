@@ -1,0 +1,45 @@
+---
+/**
+ * Glifo de un pilar (o el ojo pequeño para secciones rotativas).
+ * Los SVG viven en src/assets/marca/glifos/ y usan currentColor: toman el color del texto.
+ * Siempre decorativos (aria-hidden): el nombre del pilar va escrito al lado.
+ */
+import type { SlugPilar } from '@/lib/marca/pilares';
+import Filosofia from '@/assets/marca/glifos/filosofia.svg';
+import Espiritualidad from '@/assets/marca/glifos/espiritualidad.svg';
+import Misterio from '@/assets/marca/glifos/misterio.svg';
+import Bienestar from '@/assets/marca/glifos/bienestar.svg';
+import Arte from '@/assets/marca/glifos/arte.svg';
+import Actualidad from '@/assets/marca/glifos/actualidad.svg';
+import Sexualidad from '@/assets/marca/glifos/sexualidad.svg';
+import Ojo from '@/assets/marca/glifos/ojo.svg';
+
+interface Props {
+  pilar: SlugPilar | 'ojo';
+  /** Tamaño en px: 14 (tarjeta), 16 (navegación), 24, 48 (tarjeta de pilar). */
+  tamano?: number;
+  class?: string;
+}
+
+const { pilar, tamano = 16, class: clase } = Astro.props;
+
+const glifos = {
+  filosofia: Filosofia,
+  espiritualidad: Espiritualidad,
+  misterio: Misterio,
+  bienestar: Bienestar,
+  arte: Arte,
+  actualidad: Actualidad,
+  sexualidad: Sexualidad,
+  ojo: Ojo,
+};
+const Svg = glifos[pilar];
+---
+
+<Svg
+  width={tamano}
+  height={tamano}
+  class:list={['glifo', `glifo--${pilar}`, clase]}
+  aria-hidden="true"
+  focusable="false"
+/>

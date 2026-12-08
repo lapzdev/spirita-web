@@ -1,0 +1,23 @@
+/* Logotipo: Jost 500 en mayúsculas espaciadas 0,32em (guía §3.2, --t-marca). */
+@layer componentes {
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-3);
+    min-block-size: 44px;
+    color: var(--acento);
+    text-decoration: none;
+  }
+  .marca__nombre {
+    font: 500 var(--t-marca) / 1 var(--f-ui);
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    /* El tracking añade aire a la derecha de la última letra; lo compensamos. */
+    margin-inline-end: -.32em;
+  }
+  .marca--pie {
+    flex-direction: column;
+    gap: var(--e-4);
+  }
+  .glifo, .ojo { flex: none; }
+}

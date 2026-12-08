@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#E0AE4B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Isotipo de Signos. El hueco interior deja ver el fondo a través de la pupila. -->
+  <path d="M8 58Q50 16 92 58Q50 100 8 58Z"/>
+  <path d="M64 58a14 14 0 1 1-28 0 14 14 0 1 1 28 0ZM55 58a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z" fill="#E0AE4B" fill-rule="evenodd" stroke="none"/>
+  <path d="M50 8V22M24 18l6 10M76 18l-6 10"/>
+</svg>

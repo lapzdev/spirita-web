@@ -1,0 +1,46 @@
+---
+/**
+ * Conmutador Noche/Papel (guía §2.3).
+ * Sin JavaScript no sirve de nada, así que nace oculto y el script lo muestra.
+ * La elección se guarda en localStorage («spirita-tema») y el script en línea de
+ * Base.astro la aplica antes de pintar para que no haya destello.
+ */
+import Icono from './Icono.astro';
+---
+
+<button type="button" class="conmutador-tema" data-conmutador-tema hidden>
+  <Icono nombre="sol" class="conmutador-tema__sol" />
+  <Icono nombre="luna" class="conmutador-tema__luna" />
+  <span class="solo-lectores" data-conmutador-texto>Cambiar a modo Papel</span>
+</button>
+
+<script>
+  // Mejora progresiva: menos de 1 KB. Decide el modo efectivo, lo invierte y lo recuerda.
+  const raiz = document.documentElement;
+  const sistemaClaro = window.matchMedia('(prefers-color-scheme: light)');
+
+  const temaActual = (): 'noche' | 'papel' =>
+    raiz.dataset['tema'] === 'papel' || (!raiz.dataset['tema'] && sistemaClaro.matches) ? 'papel' : 'noche';
+
+  for (const boton of document.querySelectorAll<HTMLButtonElement>('[data-conmutador-tema]')) {
+    const texto = boton.querySelector('[data-conmutador-texto]');
+    const pintar = () => {
+      const siguiente = temaActual() === 'noche' ? 'Papel' : 'Noche';
+      if (texto) texto.textContent = `Cambiar a modo ${siguiente}`;
+      boton.dataset['modo'] = temaActual();
+    };
+    boton.hidden = false;
+    pintar();
+    boton.addEventListener('click', () => {
+      const nuevo = temaActual() === 'noche' ? 'papel' : 'noche';
+      raiz.dataset['tema'] = nuevo;
+      try {
+        localStorage.setItem('spirita-tema', nuevo);
+      } catch {
+        // Navegación privada sin almacenamiento: el cambio dura hasta recargar.
+      }
+      pintar();
+    });
+    sistemaClaro.addEventListener('change', pintar);
+  }
+</script>

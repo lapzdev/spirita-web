@@ -1,0 +1,15 @@
+---
+/** Logotipo: ojo + SPIRITA en oro (acento). Enlaza a la portada. */
+import Ojo from './Ojo.astro';
+
+interface Props {
+  /** En el pie el ojo es grande (64 px) y va encima del nombre. */
+  variante?: 'cabecera' | 'pie';
+}
+const { variante = 'cabecera' } = Astro.props;
+---
+
+<a href="/" class:list={['marca', `marca--${variante}`]} aria-label="Revista Spirita, ir a la portada">
+  <Ojo tamano={variante === 'pie' ? 64 : 32} />
+  <span class="marca__nombre" aria-hidden="true">Spirita</span>
+</a>

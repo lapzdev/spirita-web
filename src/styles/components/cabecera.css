@@ -1,0 +1,145 @@
+/* Cabecera en dos filas (guía §5.1). */
+@layer componentes {
+  .cabecera {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    border-block-end: 1px solid var(--linea);
+    background: var(--fondo-translucido);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .cabecera__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-4);
+    min-block-size: 64px;
+  }
+  .cabecera__acciones {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+  }
+
+  /* Buscar: icono siempre; texto visible desde tableta, para lectores siempre. */
+  .cabecera__buscar,
+  .conmutador-tema,
+  .cabecera__mas summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e-2);
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding-inline: var(--e-2);
+    border: 0;
+    border-radius: var(--r-1);
+    background: none;
+    color: var(--texto);
+    font: 500 var(--t-ui) / 1 var(--f-ui);
+    text-decoration: none;
+  }
+  .cabecera__buscar:hover,
+  .conmutador-tema:hover,
+  .cabecera__mas summary:hover { color: var(--acento); }
+
+  @media (max-width: 39.99rem) {
+    .cabecera__buscar-texto {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    /* En móvil el Boletín cede su sitio; sigue en el pie, en la portada y en cada artículo. */
+    .cabecera__boletin { display: none; }
+  }
+
+  /* Conmutador: el icono muestra el modo al que se va a cambiar. */
+  .conmutador-tema[data-modo="noche"] .conmutador-tema__luna,
+  .conmutador-tema[data-modo="papel"] .conmutador-tema__sol { display: none; }
+
+  /* «Más»: menú desplegable nativo. */
+  .cabecera__mas { position: relative; }
+  .cabecera__mas summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .cabecera__mas summary::-webkit-details-marker { display: none; }
+  .cabecera__mas[open] summary .icono { transform: rotate(180deg); }
+  .cabecera__mas ul {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: calc(100% + var(--e-2));
+    min-inline-size: 12rem;
+    margin: 0;
+    padding: var(--e-2) 0;
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    list-style: none;
+  }
+  .cabecera__mas li a {
+    display: block;
+    padding: var(--e-3) var(--e-4);
+    color: var(--texto);
+    font: 500 var(--t-ui) / 1.4 var(--f-ui);
+    text-decoration: none;
+  }
+  .cabecera__mas li a:hover { color: var(--acento); text-decoration: underline; }
+
+  /* Fila 2: pilares. */
+  .pilares-nav { border-block-end: 1px solid var(--linea); }
+  .pilares-nav__interior {
+    display: flex;
+    align-items: center;
+    gap: var(--e-6);
+  }
+  .pilares-nav__fecha {
+    display: none;
+    flex: none;
+    color: var(--texto-2);
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+  }
+  .pilares-nav__lista {
+    display: flex;
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+    /* Degradado al borde: indica que hay más pilares a la derecha. */
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  .pilares-nav__lista li { display: flex; align-items: center; flex: none; }
+  /* Punto medio entre pilares (guía §5.1). */
+  .pilares-nav__lista li + li::before {
+    content: '·';
+    margin-inline-end: var(--e-2);
+    color: var(--texto-2);
+  }
+  .pilares-nav__lista a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-block-size: 44px;
+    border-block-end: 2px solid transparent;
+    color: var(--texto);
+    font: 500 var(--t-ui) / 1 var(--f-ui);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .pilares-nav__lista a:hover { color: var(--acento); }
+  .pilares-nav__lista a[aria-current="page"] { border-block-end-color: var(--acento); }
+  .pilares-nav__glifo { display: none; color: var(--acento); }
+
+  @media (min-width: 64rem) {
+    .pilares-nav__fecha { display: block; }
+    .pilares-nav__glifo { display: block; }
+    .pilares-nav__lista {
+      margin-inline-start: auto;
+      mask-image: none;
+    }
+  }
+}

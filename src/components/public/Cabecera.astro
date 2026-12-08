@@ -1,0 +1,68 @@
+---
+/**
+ * Cabecera (guía §5.1, BUILD.md §6).
+ * Fila 1 (fija al desplazar): marca · Buscar · conmutador de tema · Boletín · Más.
+ * Fila 2: los siete pilares, siempre visibles (desplazables en móvil), y la fecha del día.
+ */
+import Marca from '@/components/marca/Marca.astro';
+import Glifo from '@/components/marca/Glifo.astro';
+import Icono from './Icono.astro';
+import Boton from './Boton.astro';
+import ConmutadorTema from './ConmutadorTema.astro';
+import { PILARES, type SlugPilar } from '@/lib/marca/pilares';
+import { MENU_SECUNDARIO } from '@/lib/sitio';
+import { fechaAlmanaque, fechaIso } from '@/lib/fecha';
+
+interface Props {
+  /** Pilar de la página actual, para marcarlo en la navegación. */
+  pilarActual?: SlugPilar | undefined;
+}
+const { pilarActual } = Astro.props;
+const hoy = new Date();
+---
+
+<header class="cabecera">
+  <div class="cabecera__fila contenedor">
+    <Marca />
+    <div class="cabecera__acciones">
+      <a href="/buscar/" class="cabecera__buscar">
+        <Icono nombre="buscar" />
+        <span class="cabecera__buscar-texto">Buscar</span>
+      </a>
+      <ConmutadorTema />
+      <Boton href="/boletin/" variante="secundario" class="cabecera__boletin">Boletín</Boton>
+      <details class="cabecera__mas">
+        <summary>Más <Icono nombre="desplegar" tamano={16} /></summary>
+        <ul>
+          {
+            MENU_SECUNDARIO.map((item) => (
+              <li>
+                <a href={item.href}>{item.texto}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+    </div>
+  </div>
+</header>
+
+<nav class="pilares-nav" aria-label="Navegación por pilares">
+  <div class="pilares-nav__interior contenedor">
+    <p class="pilares-nav__fecha meta">
+      <time datetime={fechaIso(hoy)}>{fechaAlmanaque(hoy)}</time>
+    </p>
+    <ul class="pilares-nav__lista">
+      {
+        PILARES.map((pilar) => (
+          <li>
+            <a href={`/${pilar.slug}/`} aria-current={pilar.slug === pilarActual ? 'page' : undefined}>
+              <Glifo pilar={pilar.slug} tamano={16} class="pilares-nav__glifo" />
+              {pilar.nombre}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>

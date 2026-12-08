@@ -1,0 +1,81 @@
+---
+/**
+ * Pie (guía §5.8): ojo grande, tres columnas (Pilares, Revista, Legal), redes como texto
+ * y la mención de afiliación que exige BUILD.md §11.
+ */
+import Marca from '@/components/marca/Marca.astro';
+import { PILARES } from '@/lib/marca/pilares';
+import { MENU_LEGAL, MENU_REVISTA, SITIO } from '@/lib/sitio';
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="pie__interior contenedor">
+    <div class="pie__marca">
+      <Marca variante="pie" />
+    </div>
+
+    <div class="pie__columnas">
+      <nav aria-labelledby="pie-pilares">
+        <h2 id="pie-pilares" class="pie__titulo">Pilares</h2>
+        <ul>
+          {
+            PILARES.map((p) => (
+              <li>
+                <a href={`/${p.slug}/`}>{p.nombre}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav aria-labelledby="pie-revista">
+        <h2 id="pie-revista" class="pie__titulo">Revista</h2>
+        <ul>
+          {
+            MENU_REVISTA.map((item) => (
+              <li>
+                <a href={item.href}>{item.texto}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav aria-labelledby="pie-legal">
+        <h2 id="pie-legal" class="pie__titulo">Legal</h2>
+        <ul>
+          {
+            MENU_LEGAL.map((item) => (
+              <li>
+                <a href={item.href}>{item.texto}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <ul class="pie__redes" aria-label="Spirita en redes">
+      {
+        SITIO.redes.map((red) => (
+          <li>
+            {red.url ? (
+              <a href={red.url} rel="me">
+                {red.nombre}
+              </a>
+            ) : (
+              <span>
+                {red.nombre} <span class="pendiente">[PENDIENTE: enlace]</span>
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="pie__final meta">
+      Algunos enlaces son de afiliación. Así nos sostenemos sin publicidad invasiva.
+      <span>© {anio} Revista Spirita</span>
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,86 @@
+/* Tarjeta de artículo (guía §5.3). La rejilla ordena; la tarjeta no tiene caja. */
+@layer componentes {
+  .tarjeta {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--e-4);
+  }
+  .tarjeta__imagen img {
+    inline-size: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: var(--superficie);
+    filter: saturate(.9);
+    transition: filter 400ms var(--curva);
+  }
+  .tarjeta--vertical .tarjeta__imagen img { aspect-ratio: 4 / 5; }
+  .tarjeta--grande .tarjeta__imagen img { aspect-ratio: 16 / 9; }
+
+  .tarjeta__texto { display: grid; gap: var(--e-2); }
+  .tarjeta__titular {
+    font: 500 var(--t-h3) / 1.25 var(--f-lectura);
+  }
+  .tarjeta--grande .tarjeta__titular { font-size: var(--t-h2); line-height: 1.15; }
+
+  /* El enlace del titular cubre toda la tarjeta. */
+  .tarjeta__titular a {
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .tarjeta__titular a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .tarjeta:hover .tarjeta__titular a,
+  .tarjeta__titular a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+  .tarjeta:hover .tarjeta__imagen img { filter: saturate(1); }
+  /* El foco se dibuja alrededor de toda la tarjeta. */
+  .tarjeta__titular a:focus-visible { outline: none; }
+  .tarjeta__titular a:focus-visible::after {
+    outline: 2px solid var(--foco);
+    outline-offset: 3px;
+  }
+
+  .tarjeta__entradilla {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    color: var(--texto-2);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  .tarjeta__firma {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--e-2);
+    color: var(--texto-2);
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+  }
+  .tarjeta__firma > * + *::before { content: '· '; color: var(--acento); }
+
+  /* Número grande de la franja «En este número» y de la variante texto. */
+  .tarjeta__numero {
+    color: var(--acento);
+    font: 300 var(--t-h1) / 1 var(--f-lectura);
+    font-variant-numeric: lining-nums;
+  }
+  .tarjeta--texto {
+    padding-block-start: var(--e-4);
+    border-block-start: 1px solid var(--linea);
+  }
+
+  @media (min-width: 40rem) {
+    .tarjeta--horizontal {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--medianil);
+    }
+  }
+}

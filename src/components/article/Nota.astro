@@ -1,0 +1,17 @@
+---
+/**
+ * Nota: aclaración o advertencia («Esto no sustituye la consulta con un profesional»).
+ * Igual que la Lente pero con filete coral e icono de información.
+ */
+import Icono from '@/components/public/Icono.astro';
+
+interface Props {
+  titulo?: string;
+}
+const { titulo = 'Nota' } = Astro.props;
+---
+
+<aside class="lente nota" aria-label={titulo}>
+  <p class="lente__etiqueta antetitulo"><Icono nombre="info" />{titulo}</p>
+  <div class="lente__cuerpo"><slot /></div>
+</aside>

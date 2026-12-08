@@ -1,0 +1,35 @@
+/* Firma y metadatos en Jost 400 --t-meta, color secundario. */
+@layer componentes {
+  .firma {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    color: var(--texto-2);
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+  }
+  .firma__datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--e-2);
+  }
+  /* Punto medio entre datos, como separador tipográfico, no como contenido. */
+  .firma__datos > * + *::before {
+    content: '·';
+    margin-inline-end: var(--e-2);
+    color: var(--acento);
+  }
+  .firma__autor { color: var(--texto); font-weight: 500; }
+  .firma__autor a { color: inherit; }
+  .firma__avatar {
+    display: grid;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 40px;
+    flex: none;
+    border: 1px solid var(--acento);
+    border-radius: 50%;
+    background: var(--superficie);
+    color: var(--acento);
+    font: 500 1rem / 1 var(--f-lectura);
+  }
+}

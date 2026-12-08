@@ -1,0 +1,14 @@
+---
+/** Casilla de 20 px con su texto clicable (guía §5.7). Nunca premarcada para consentimientos. */
+interface Props {
+  id: string;
+  nombre?: string;
+  requerido?: boolean;
+}
+const { id, nombre = id, requerido = false } = Astro.props;
+---
+
+<div class="casilla">
+  <input type="checkbox" id={id} name={nombre} required={requerido} />
+  <label for={id}><slot /></label>
+</div>

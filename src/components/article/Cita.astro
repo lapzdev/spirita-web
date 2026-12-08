@@ -1,0 +1,13 @@
+---
+/** Cita con atribución. Las comillas latinas «» las pone el CSS, no quien escribe. */
+interface Props {
+  autor: string;
+  obra?: string;
+}
+const { autor, obra } = Astro.props;
+---
+
+<figure class="cita">
+  <blockquote><p><slot /></p></blockquote>
+  <figcaption class="meta">— {autor}{obra && <>, <cite>{obra}</cite></>}</figcaption>
+</figure>

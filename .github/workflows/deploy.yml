@@ -1,0 +1,128 @@
+# Despliegue a Hostinger por SSH + rsync (BUILD.md §13.6).
+#
+#   develop                    → pruebas.revistaspirita.com
+#   main, contenido-publicado,
+#   cron nocturno              → revistaspirita.com (solo si la variable PRODUCCION_ACTIVA = si)
+#   a mano (Run workflow)      → el entorno que se elija
+#
+# Producción queda apagada hasta que Dirección apruebe la nueva web: así un merge a main no
+# sustituye por accidente lo que haya hoy en public_html. Para activarla: Settings → Secrets
+# and variables → Actions → Variables → PRODUCCION_ACTIVA = si.
+#
+# Si faltan los secretos de Hostinger, el workflow compila y comprueba igualmente, pero no sube
+# nada y lo explica en el resumen. Secretos: docs/operacion.md.
+name: Despliegue
+
+on:
+  push:
+    branches: [develop, main]
+  repository_dispatch:
+    types: [contenido-publicado]
+  schedule:
+    # Cada noche a las 03:15 UTC: mantiene la fecha de la cabecera al día y Supabase activo.
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+    inputs:
+      entorno:
+        description: 'Entorno al que desplegar'
+        type: choice
+        options: [pruebas, produccion]
+        default: pruebas
+
+permissions:
+  contents: read
+
+jobs:
+  desplegar:
+    name: Compilar y subir a Hostinger
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ENTORNO: ${{ github.event_name == 'workflow_dispatch' && inputs.entorno || (github.ref_name == 'develop' && 'pruebas' || 'produccion') }}
+    # Varias publicaciones seguidas no se pisan: gana la última.
+    concurrency:
+      group: deploy-${{ github.event_name == 'workflow_dispatch' && inputs.entorno || (github.ref_name == 'develop' && 'pruebas' || 'produccion') }}
+      cancel-in-progress: true
+    steps:
+      - name: ¿Producción activada?
+        id: puerta
+        run: |
+          if [ "$ENTORNO" = "produccion" ] && [ "${{ vars.PRODUCCION_ACTIVA }}" != "si" ]; then
+            echo "activo=no" >> "$GITHUB_OUTPUT"
+            echo "### Producción todavía apagada" >> "$GITHUB_STEP_SUMMARY"
+            echo "La variable PRODUCCION_ACTIVA no vale «si». No se compila ni se sube nada a revistaspirita.com." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "activo=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v6
+        if: steps.puerta.outputs.activo == 'si'
+
+      - uses: actions/setup-node@v6
+        if: steps.puerta.outputs.activo == 'si'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar, comprobar y compilar
+        if: steps.puerta.outputs.activo == 'si'
+        env:
+          PUBLIC_ENTORNO: ${{ env.ENTORNO }}
+        run: |
+          npm ci
+          npm run check
+          npm run build
+          # Fase 1: aquí irá `npx pagefind --site dist` para el buscador.
+          npm run enlaces
+
+      - name: ¿Están los secretos de Hostinger?
+        if: steps.puerta.outputs.activo == 'si'
+        id: secretos
+        env:
+          HOST: ${{ secrets.HOSTINGER_HOST }}
+          CLAVE: ${{ secrets.HOSTINGER_SSH_KEY }}
+          RUTA: ${{ env.ENTORNO == 'produccion' && secrets.HOSTINGER_PATH_PROD || secrets.HOSTINGER_PATH_PRUEBAS }}
+        run: |
+          if [ -z "$HOST" ] || [ -z "$CLAVE" ] || [ -z "$RUTA" ]; then
+            echo "listos=no" >> "$GITHUB_OUTPUT"
+            echo "### Build correcto, sin subir" >> "$GITHUB_STEP_SUMMARY"
+            echo "Faltan secretos de Hostinger (HOSTINGER_HOST, HOSTINGER_SSH_KEY o la ruta del entorno). Ver docs/operacion.md." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "listos=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Subir a Hostinger con rsync
+        if: steps.secretos.outputs.listos == 'si'
+        env:
+          HOST: ${{ secrets.HOSTINGER_HOST }}
+          PUERTO: ${{ secrets.HOSTINGER_PORT || '65002' }}
+          USUARIO: ${{ secrets.HOSTINGER_USER }}
+          CLAVE: ${{ secrets.HOSTINGER_SSH_KEY }}
+          RUTA: ${{ env.ENTORNO == 'produccion' && secrets.HOSTINGER_PATH_PROD || secrets.HOSTINGER_PATH_PRUEBAS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$CLAVE" > ~/.ssh/despliegue
+          chmod 600 ~/.ssh/despliegue
+          ssh-keyscan -p "$PUERTO" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          # --delete-after borra lo que ya no existe en el build (nada se sube a mano).
+          # --delay-updates evita que un visitante vea una mezcla de versiones.
+          rsync -avz --delete-after --delay-updates \
+            -e "ssh -p $PUERTO -i ~/.ssh/despliegue" \
+            dist/ "$USUARIO@$HOST:$RUTA/"
+          rm -f ~/.ssh/despliegue
+
+      - name: Comprobar la web tras desplegar
+        if: steps.secretos.outputs.listos == 'si'
+        run: |
+          if [ "$ENTORNO" = "produccion" ]; then base="https://revistaspirita.com"; else base="https://pruebas.revistaspirita.com"; fi
+          # Pruebas está protegido con contraseña: 401 también indica que el servidor responde.
+          for ruta in / /_estilo/ /robots.txt; do
+            codigo=$(curl -s -o /dev/null -w '%{http_code}' "$base$ruta")
+            echo "$base$ruta → $codigo"
+            case "$codigo" in 200|401) ;; *) echo "::error::$base$ruta devolvió $codigo"; exit 1 ;; esac
+          done
+          if [ "$ENTORNO" = "produccion" ]; then
+            codigo=$(curl -s -o /dev/null -w '%{http_code}' "http://www.revistaspirita.com/")
+            echo "http://www.revistaspirita.com/ → $codigo (se espera 301)"
+            [ "$codigo" = "301" ] || { echo "::error::www no redirige con 301"; exit 1; }
+          fi

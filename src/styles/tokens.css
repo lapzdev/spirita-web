@@ -1,0 +1,141 @@
+/*
+  Tokens de Revista Spirita · «Signos · Almanaque nocturno».
+  Fuente de verdad: DIRECCION-ARTISTICA.md (secciones 2, 3, 4, 8 y 11).
+  Si Dirección artística cambia un valor allí, se cambia aquí y en ningún otro sitio.
+
+  Dos niveles:
+  1. Paleta (--noche, --oro…): valores de marca. Los componentes NO los usan directamente.
+  2. Tokens semánticos (--fondo, --texto, --enlace…): lo único que usan los componentes.
+     Cambian según el modo Noche o Papel.
+*/
+@layer tokens {
+  :root {
+    /* Paleta */
+    --noche: #17152b;
+    --noche-2: #211e3a;
+    --noche-3: #2c2850;
+    --hueso: #f1ebdd;
+    --bruma: #bdb5cc;
+    --papel: #f6f1e6;
+    --papel-2: #ece4d3;
+    --tinta-2: #4a4560;
+    --oro: #e0ae4b;
+    --oro-tinta: #8a5a00;
+    --lavanda: #a99ff0;
+    --violeta-tinta: #5a4cc0;
+    --coral: #ec9585;
+    --coral-tinta: #a8442f;
+    --verde-tinta: #2f6b4f;
+
+    /* Familias (las @font-face están en fuentes.css) */
+    --f-lectura: Spectral, Georgia, 'Times New Roman', serif;
+    --f-ui: Jost, Futura, system-ui, sans-serif;
+
+    /* Escala tipográfica fluida (móvil → escritorio), guía §3.2 */
+    --t-display: clamp(2.75rem, 6vw + 1rem, 5.5rem);
+    --t-h1: clamp(2.25rem, 4vw + 1rem, 4rem);
+    --t-h2: clamp(1.6rem, 1.6vw + 1rem, 2.25rem);
+    --t-h3: clamp(1.25rem, .8vw + 1rem, 1.5rem);
+    --t-entradilla: clamp(1.2rem, .8vw + 1rem, 1.5rem);
+    --t-cuerpo: clamp(1.125rem, .3vw + 1rem, 1.25rem);
+    --t-ui: 1rem;
+    --t-meta: .875rem;
+    --t-antetitulo: .8125rem;
+    --t-marca: 1.25rem;
+
+    /* Espacio (base 4 px), radios y medidas, guía §4 */
+    --e-1: .25rem; --e-2: .5rem; --e-3: .75rem; --e-4: 1rem; --e-5: 1.5rem;
+    --e-6: 2rem; --e-7: 3rem; --e-8: 4rem; --e-9: 6rem; --e-10: 8rem;
+    --r-1: 2px;
+    /* Marco en arco del destacado, heredado de la web actual */
+    --r-arco: 50% 50% var(--r-1) var(--r-1) / 42% 42% var(--r-1) var(--r-1);
+    --ancho: 80rem;
+    --lectura: 38rem;
+
+    /* Movimiento, guía §8 */
+    --curva: cubic-bezier(.2, .7, .2, 1);
+    --d-rapida: 150ms;
+    --d-media: 300ms;
+    --d-lenta: 600ms;
+  }
+
+  /*
+    Modo Noche: el de por defecto. También se puede forzar en cualquier elemento con
+    data-tema="noche" (lo usa la página /_estilo/ para enseñar los dos modos a la vez).
+  */
+  :root,
+  [data-tema="noche"] {
+    color-scheme: dark;
+    --fondo: var(--noche);
+    --superficie: var(--noche-2);
+    --superficie-2: var(--noche-3);
+    --texto: var(--hueso);
+    --texto-2: var(--bruma);
+    --acento: var(--oro);
+    --enlace: var(--lavanda);
+    --foco: var(--oro);
+    --aviso: var(--coral);
+    --linea: rgb(241 235 221 / 17%);
+    --borde-campo: #6f6890;
+    --boton-fondo: var(--oro);
+    --boton-texto: var(--noche);
+    /* Hover del botón principal: el fondo se aclara un 8 % */
+    --boton-fondo-hover: color-mix(in srgb, var(--oro), white 8%);
+    /* Filete de la tarjeta de producto: lavanda/violeta, nunca oro (guía §5.5) */
+    --comercial: var(--lavanda);
+    --fondo-translucido: rgb(23 21 43 / 92%);
+  }
+
+  /* Modo Papel: lectura larga de día y modo por defecto del panel. */
+  [data-tema="papel"] {
+    color-scheme: light;
+    --fondo: var(--papel);
+    --superficie: var(--papel-2);
+    --superficie-2: #e2d8c3;
+    --texto: var(--noche);
+    --texto-2: var(--tinta-2);
+    --acento: var(--oro-tinta);
+    --enlace: var(--violeta-tinta);
+    --foco: var(--violeta-tinta);
+    --aviso: var(--coral-tinta);
+    --linea: #d8ceb9;
+    --borde-campo: #8c8371;
+    --boton-fondo: var(--violeta-tinta);
+    --boton-texto: var(--papel);
+    --boton-fondo-hover: color-mix(in srgb, var(--violeta-tinta), white 8%);
+    --comercial: var(--violeta-tinta);
+    --fondo-translucido: rgb(246 241 230 / 92%);
+  }
+
+  /* Sin elección guardada, se sigue la preferencia del sistema (guía §2.3). */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-tema]) {
+      color-scheme: light;
+      --fondo: var(--papel);
+      --superficie: var(--papel-2);
+      --superficie-2: #e2d8c3;
+      --texto: var(--noche);
+      --texto-2: var(--tinta-2);
+      --acento: var(--oro-tinta);
+      --enlace: var(--violeta-tinta);
+      --foco: var(--violeta-tinta);
+      --aviso: var(--coral-tinta);
+      --linea: #d8ceb9;
+      --borde-campo: #8c8371;
+      --boton-fondo: var(--violeta-tinta);
+      --boton-texto: var(--papel);
+      --boton-fondo-hover: color-mix(in srgb, var(--violeta-tinta), white 8%);
+      --comercial: var(--violeta-tinta);
+        --fondo-translucido: rgb(246 241 230 / 92%);
+    }
+  }
+
+  /* Movimiento reducido: sin desplazamientos y cambios de color instantáneos (guía §8). */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --d-rapida: 0ms;
+      --d-media: 0ms;
+      --d-lenta: 0ms;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+---
+/** Tarjeta de pilar para la franja «Los siete pilares»: glifo de 48 px, nombre y una línea. */
+import Glifo from '@/components/marca/Glifo.astro';
+import type { Pilar } from '@/lib/marca/pilares';
+
+interface Props {
+  pilar: Pilar;
+}
+const { pilar } = Astro.props;
+---
+
+<article class="tarjeta-pilar">
+  <Glifo pilar={pilar.slug} tamano={48} class="tarjeta-pilar__glifo" />
+  <h3 class="tarjeta-pilar__nombre"><a href={`/${pilar.slug}/`}>{pilar.nombre}</a></h3>
+  <p class="tarjeta-pilar__descripcion">{pilar.descripcion}</p>
+</article>
