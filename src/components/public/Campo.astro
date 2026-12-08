@@ -1,0 +1,49 @@
+---
+/**
+ * Campo de formulario (guía §5.7): etiqueta visible encima, ayuda debajo,
+ * error en texto con icono enlazado por aria-describedby. Nunca solo color.
+ */
+import Icono from './Icono.astro';
+
+interface Props {
+  id: string;
+  etiqueta: string;
+  tipo?: 'text' | 'email' | 'url' | 'search';
+  nombre?: string;
+  ayuda?: string;
+  error?: string;
+  requerido?: boolean;
+  autocompletar?: string;
+  valor?: string;
+}
+
+const { id, etiqueta, tipo = 'text', nombre = id, ayuda, error, requerido = false, autocompletar, valor } = Astro.props;
+const descritoPor = [ayuda && `${id}-ayuda`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+---
+
+<div class:list={['campo', { 'campo--error': error }]}>
+  <label for={id} class="campo__etiqueta">
+    {etiqueta}
+    {requerido && <span class="campo__requerido">(obligatorio)</span>}
+  </label>
+  <input
+    id={id}
+    name={nombre}
+    type={tipo}
+    class="campo__entrada"
+    required={requerido}
+    autocomplete={autocompletar}
+    value={valor}
+    aria-describedby={descritoPor}
+    aria-invalid={error ? 'true' : undefined}
+  />
+  {ayuda && <p id={`${id}-ayuda`} class="campo__ayuda">{ayuda}</p>}
+  {
+    error && (
+      <p id={`${id}-error`} class="campo__error">
+        <Icono nombre="info" tamano={16} />
+        {error}
+      </p>
+    )
+  }
+</div>

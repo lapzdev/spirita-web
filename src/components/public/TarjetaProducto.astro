@@ -1,0 +1,44 @@
+---
+/**
+ * Tarjeta de producto de afiliación (guía §5.5, BUILD.md §7.12).
+ * Va SIEMPRE al final del artículo, después de «Para llevarte» y las fuentes.
+ * Parece una recomendación editorial pero deja claro que es comercial:
+ * filete lavanda/violeta (nunca oro), botón secundario y aviso siempre visible.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Boton from './Boton.astro';
+import Icono from './Icono.astro';
+
+interface Props {
+  nombre: string;
+  /** «Por qué te lo recomendamos», en primera persona del plural, máx. 3 líneas. */
+  motivo: string;
+  /** Ruta interna /ir/<producto>/?a=<articulo>: nunca la URL de afiliación directa. */
+  href: string;
+  imagen: ImageMetadata;
+  alt: string;
+  plataforma?: string;
+}
+
+const { nombre, motivo, href, imagen, alt, plataforma = 'Hotmart' } = Astro.props;
+---
+
+<aside class="producto" aria-label={`Recomendación: ${nombre}`}>
+  <div class="producto__imagen">
+    <Image src={imagen} alt={alt} width={320} height={320} loading="lazy" decoding="async" />
+  </div>
+  <div class="producto__texto">
+    <p class="antetitulo producto__etiqueta">Recomendación</p>
+    <h3 class="producto__nombre">{nombre}</h3>
+    <p class="producto__motivo">{motivo}</p>
+    <Boton href={href} variante="secundario" rel="sponsored nofollow">
+      Ver en {plataforma}
+      <Icono nombre="saliente" />
+    </Boton>
+    <p class="producto__aviso meta">
+      Si compras desde este enlace, Spirita puede recibir una comisión. No cambia el precio para ti.
+      <a href="/legal/afiliacion/">Cómo elegimos lo que recomendamos.</a>
+    </p>
+  </div>
+</aside>

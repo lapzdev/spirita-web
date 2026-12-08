@@ -1,0 +1,40 @@
+---
+/** «Fuentes y lecturas», agrupadas por tipo (BUILD.md §7.11). */
+interface Fuente {
+  texto: string;
+  url?: string;
+  tipo: 'tradicion' | 'investigacion' | 'testimonio' | 'otro';
+}
+interface Props {
+  /** Prefijo de id, por si el bloque se repite en la página. */
+  id?: string;
+  fuentes: Fuente[];
+}
+const { fuentes, id = 'fuentes' } = Astro.props;
+const grupos = [
+  { tipo: 'tradicion', titulo: 'Tradición' },
+  { tipo: 'investigacion', titulo: 'Investigación' },
+  { tipo: 'testimonio', titulo: 'Testimonios' },
+  { tipo: 'otro', titulo: 'Otras lecturas' },
+] as const;
+---
+
+<section class="fuentes" aria-labelledby={`${id}-titulo`}>
+  <h2 id={`${id}-titulo`}>Fuentes y lecturas</h2>
+  {
+    grupos
+      .filter((g) => fuentes.some((f) => f.tipo === g.tipo))
+      .map((g) => (
+        <>
+          <h3 class="antetitulo">{g.titulo}</h3>
+          <ul>
+            {fuentes
+              .filter((f) => f.tipo === g.tipo)
+              .map((f) => (
+                <li>{f.url ? <a href={f.url}>{f.texto}</a> : f.texto}</li>
+              ))}
+          </ul>
+        </>
+      ))
+  }
+</section>

@@ -1,0 +1,41 @@
+---
+/** Bloque numerado de la página de estilo, con su referencia a la guía visual. */
+interface Props {
+  id: string;
+  numero: string;
+  titulo: string;
+  referencia: string;
+}
+const { id, numero, titulo, referencia } = Astro.props;
+---
+
+<section class="estilo-seccion" aria-labelledby={id}>
+  <header class="estilo-seccion__cabecera">
+    <p class="estilo-seccion__numero" aria-hidden="true">{numero}</p>
+    <h2 id={id}>{titulo}</h2>
+    <p class="meta estilo-seccion__ref">{referencia}</p>
+  </header>
+  <slot />
+</section>
+
+<style>
+  .estilo-seccion {
+    display: grid;
+    gap: var(--e-6);
+    padding-block: var(--e-8);
+    border-block-start: 1px solid var(--linea);
+  }
+  .estilo-seccion__cabecera {
+    display: grid;
+    gap: var(--e-2);
+  }
+  .estilo-seccion__numero {
+    color: var(--acento);
+    font: 300 var(--t-h2) / 1 var(--f-lectura);
+    font-variant-numeric: lining-nums;
+  }
+  .estilo-seccion__ref {
+    color: var(--texto-2);
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+  }
+</style>

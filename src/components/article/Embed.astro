@@ -1,0 +1,26 @@
+---
+/**
+ * Embed con fachada (BUILD.md §7 y §10): no carga nada de terceros hasta el clic.
+ * Sin JavaScript, la fachada es un enlace al contenido original.
+ * La carga del iframe al pulsar se implementa en la fase 1 junto con la CSP.
+ */
+import Icono from '@/components/public/Icono.astro';
+
+interface Props {
+  servicio: 'YouTube' | 'Instagram' | 'Spotify';
+  titulo: string;
+  url: string;
+}
+const { servicio, titulo, url } = Astro.props;
+---
+
+<figure class="embed">
+  <a class="embed__fachada" href={url} rel="noopener">
+    <span class="embed__boton"><Icono nombre="reproducir" tamano={24} /></span>
+    <span class="embed__texto">
+      <span class="antetitulo">{servicio}</span>
+      <span class="embed__titulo">{titulo}</span>
+      <span class="meta">No se carga nada de {servicio} hasta que pulses.</span>
+    </span>
+  </a>
+</figure>

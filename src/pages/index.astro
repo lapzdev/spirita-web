@@ -1,0 +1,36 @@
+---
+/**
+ * Portada provisional de la fase 0. La portada real (guía §5.2) llega en la fase 1,
+ * cuando los artículos se lean de Supabase. Mientras tanto, enlaza a la página de estilo.
+ */
+import Base from '@/layouts/Base.astro';
+import Boton from '@/components/public/Boton.astro';
+import Glifo from '@/components/marca/Glifo.astro';
+---
+
+<Base titulo="Revista Spirita" indexar={false}>
+  <section class="contenedor provisional">
+    <p class="antetitulo"><Glifo pilar="ojo" tamano={16} /> Vista previa · Fase 0</p>
+    <h1>La nueva Spirita se está construyendo</h1>
+    <p class="provisional__texto">
+      Esta es la vista previa de la nueva web de Revista Spirita. Por ahora solo está lista la página de estilo, con el
+      sistema visual «Signos · Almanaque nocturno» en modo Noche y Papel.
+    </p>
+    <Boton href="/_estilo/" variante="principal">Ver la página de estilo</Boton>
+  </section>
+</Base>
+
+<style>
+  .provisional {
+    display: grid;
+    justify-items: start;
+    gap: var(--e-5);
+    padding-block: var(--e-9);
+  }
+  .provisional h1 { max-inline-size: 18ch; font: 300 var(--t-display) / 1 var(--f-lectura); letter-spacing: -.02em; }
+  .provisional__texto {
+    max-inline-size: var(--lectura);
+    color: var(--texto-2);
+    font: italic 400 var(--t-entradilla) / 1.45 var(--f-lectura);
+  }
+</style>

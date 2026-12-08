@@ -1,0 +1,47 @@
+@layer componentes {
+  .boletin {
+    position: relative;
+    display: grid;
+    gap: var(--e-4);
+    padding: var(--e-7) var(--e-5);
+    overflow: hidden;
+    background: var(--superficie);
+  }
+  /* El ojo de fondo, en línea y al 6 % de opacidad (guía §5.2.5). */
+  .boletin__fondo {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: -4rem;
+    color: var(--texto);
+    opacity: .06;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .boletin > :not(.boletin__fondo) { position: relative; }
+  .boletin__titulo { font: 400 var(--t-h2) / 1.15 var(--f-lectura); }
+  .boletin__promesa {
+    max-inline-size: 34rem;
+    color: var(--texto-2);
+    font: italic 400 var(--t-entradilla) / 1.45 var(--f-lectura);
+  }
+  .boletin__formulario {
+    display: grid;
+    gap: var(--e-4);
+    max-inline-size: 40rem;
+  }
+  /* Correo + botón: apilados en móvil, en una línea en escritorio. */
+  .boletin__linea {
+    display: grid;
+    gap: var(--e-2) var(--e-3);
+  }
+  @media (min-width: 40rem) {
+    .boletin { padding-inline: var(--e-7); }
+    .boletin__linea {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+    .boletin__linea .campo__etiqueta { grid-column: 1 / -1; }
+    .boletin__linea .boton { min-block-size: 48px; }
+  }
+  .boletin__estado:empty { display: none; }
+}

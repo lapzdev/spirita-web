@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Misterio: media luna seguida de tres puntos, como fases. -->
+  <path d="M13 4.6a7.5 7.5 0 1 0 0 14.8 8.6 8.6 0 0 1 0-14.8Z"/>
+  <circle cx="16" cy="12" r="1.1" fill="currentColor" stroke="none"/>
+  <circle cx="18.9" cy="12" r=".9" fill="currentColor" stroke="none"/>
+  <circle cx="21.4" cy="12" r=".7" fill="currentColor" stroke="none"/>
+</svg>

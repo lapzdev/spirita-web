@@ -1,0 +1,47 @@
+@layer componentes {
+  .producto {
+    display: grid;
+    gap: var(--e-5);
+    padding: var(--e-5);
+    border-block-start: 2px solid var(--comercial);
+    background: var(--superficie);
+  }
+  .producto__imagen {
+    max-inline-size: 12rem;
+    /* La imagen del producto va sobre papel en los dos modos (guía §5.5). */
+    background: var(--papel);
+  }
+  .producto__imagen img {
+    inline-size: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+  .producto__texto {
+    display: grid;
+    justify-items: start;
+    gap: var(--e-3);
+  }
+  .producto__nombre { font: 500 var(--t-h3) / 1.25 var(--f-lectura); }
+  .producto__motivo {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  .producto__aviso {
+    color: var(--texto-2);
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+  }
+  .producto__aviso a { color: var(--enlace); }
+
+  @media (min-width: 40rem) {
+    .producto {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+    }
+    .producto__imagen { max-inline-size: none; }
+  }
+}

@@ -1,0 +1,17 @@
+@layer componentes {
+  .ruta ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    padding: 0;
+    list-style: none;
+    color: var(--texto-2);
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+  }
+  .ruta li + li::before {
+    content: '›';
+    margin-inline-end: var(--e-2);
+    color: var(--acento);
+  }
+  .ruta a { color: inherit; }
+}

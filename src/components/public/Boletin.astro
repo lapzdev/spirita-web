@@ -1,0 +1,54 @@
+---
+/**
+ * Invitación al boletín (guía §5.2.5 y §5.7, BUILD.md §11).
+ * En la fase 1 el formulario envía un POST a la Edge Function `subscribe` (MailerLite,
+ * doble opt-in) y vuelve a /boletin/gracias/. Hasta entonces `accion` queda sin definir
+ * y el formulario no envía nada a ningún servicio.
+ */
+import Ojo from '@/components/marca/Ojo.astro';
+import Boton from './Boton.astro';
+import Casilla from './Casilla.astro';
+
+interface Props {
+  /** Prefijo para que los id no se repitan si hay dos formularios en la página. */
+  id?: string;
+  titulo?: string;
+  /** Invitación contextual del artículo: «Cada domingo, una lectura de [pilar]…». */
+  promesa?: string;
+  accion?: string;
+  nivel?: 'h2' | 'h3';
+}
+
+const {
+  id = 'boletin',
+  titulo = 'El boletín de Spirita',
+  promesa = 'Una carta cada domingo. Siete lecturas, una por pilar. Te das de baja con un clic.',
+  accion,
+  nivel = 'h2',
+} = Astro.props;
+const Titulo = nivel;
+---
+
+<section class="boletin" aria-labelledby={`${id}-titulo`}>
+  <Ojo tamano={320} class="boletin__fondo" />
+  <Titulo id={`${id}-titulo`} class="boletin__titulo">{titulo}</Titulo>
+  <p class="boletin__promesa">{promesa}</p>
+  <form class="boletin__formulario" method="post" action={accion}>
+    <div class="boletin__linea">
+      <label for={`${id}-correo`} class="campo__etiqueta">Tu correo electrónico</label>
+      <input
+        id={`${id}-correo`}
+        name="email"
+        type="email"
+        class="campo__entrada"
+        autocomplete="email"
+        required
+      />
+      <Boton type="submit" variante="principal">Suscribirme</Boton>
+    </div>
+    <Casilla id={`${id}-consentimiento`} nombre="consentimiento" requerido>
+      Acepto recibir el boletín y he leído la <a href="/legal/privacidad/">política de privacidad</a>.
+    </Casilla>
+    <p class="boletin__estado" role="status"></p>
+  </form>
+</section>

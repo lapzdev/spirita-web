@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Ilustración neutral. Este espacio se sustituye por la foto del producto real. -->
+  <rect width="160" height="160" fill="#211F36"/>
+  <path d="M80 32a30 30 0 0 1 30 30v65H50V62a30 30 0 0 1 30-30Z" stroke="#E0AE4B" stroke-opacity=".65"/>
+  <path d="M61 85q19-19 38 0-19 19-38 0Z" stroke="#E0AE4B" stroke-width="1.4"/>
+  <circle cx="80" cy="85" r="5" stroke="#E0AE4B" stroke-width="1.4"/>
+  <path d="M80 61v8m-11-5 4 6m18-6-4 6" stroke="#E0AE4B" stroke-linecap="round"/>
+</svg>

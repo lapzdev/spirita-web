@@ -1,0 +1,15 @@
+---
+/** Chip de estado de un artículo en el panel: punto de color + texto siempre visible. */
+import Icono from '@/components/public/Icono.astro';
+import { NOMBRES_ESTADO, type EstadoArticulo } from '@/lib/estados';
+
+interface Props {
+  estado: EstadoArticulo;
+}
+const { estado } = Astro.props;
+---
+
+<span class:list={['chip-estado', `chip-estado--${estado}`]}>
+  {estado === 'scheduled' ? <Icono nombre="reloj" tamano={16} /> : <span class="chip-estado__punto" aria-hidden="true" />}
+  <span class="chip-estado__texto">{NOMBRES_ESTADO[estado]}</span>
+</span>

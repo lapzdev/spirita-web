@@ -1,0 +1,39 @@
+{
+  "name": "spirita-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Web de Revista Spirita (revistaspirita.com), generada con Astro en modo estático.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "enlaces": "node scripts/comprobar-enlaces.mjs dist",
+    "verificar": "npm run check && npm run lint && npm run test && npm run build && npm run enlaces && npm run test:e2e"
+  },
+  "dependencies": {
+    "@lucide/astro": "^1.88.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
+    "astro-eslint-parser": "^3.2.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

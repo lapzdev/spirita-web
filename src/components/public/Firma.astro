@@ -1,0 +1,43 @@
+---
+/**
+ * Firma: autor (con avatar opcional de 40 px), fecha, actualización y minutos de lectura.
+ */
+import { fechaIso } from '@/lib/fecha';
+
+interface Props {
+  autor: string;
+  /** Ruta del perfil (/autores/<slug>/). */
+  href?: string;
+  /** Iniciales para el avatar si no hay foto. */
+  iniciales?: string;
+  publicado?: Date;
+  actualizado?: Date;
+  minutos?: number;
+  avatar?: boolean;
+}
+
+const { autor, href, iniciales, publicado, actualizado, minutos, avatar = false } = Astro.props;
+const formato = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+---
+
+<div class="firma meta">
+  {
+    avatar && (
+      <span class="firma__avatar" aria-hidden="true">
+        {iniciales ?? autor.charAt(0)}
+      </span>
+    )
+  }
+  <p class="firma__datos">
+    <span class="firma__autor">Por {href ? <a href={href}>{autor}</a> : autor}</span>
+    {publicado && <time datetime={fechaIso(publicado)}>{formato.format(publicado)}</time>}
+    {
+      actualizado && (
+        <span>
+          Actualizado el <time datetime={fechaIso(actualizado)}>{formato.format(actualizado)}</time>
+        </span>
+      )
+    }
+    {minutos && <span>{minutos} min de lectura</span>}
+  </p>
+</div>

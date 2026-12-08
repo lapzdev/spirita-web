@@ -1,0 +1,18 @@
+---
+/** «Para llevarte» (takeaway): glifo del pilar arriba, una frase entre dos filetes. */
+import Glifo from '@/components/marca/Glifo.astro';
+import type { SlugPilar } from '@/lib/marca/pilares';
+
+interface Props {
+  /** Prefijo de id, por si el bloque se repite en la página. */
+  id?: string;
+  pilar: SlugPilar;
+}
+const { pilar, id = 'para-llevarte' } = Astro.props;
+---
+
+<section class="para-llevarte" aria-labelledby={`${id}-titulo`}>
+  <Glifo pilar={pilar} tamano={24} />
+  <h2 id={`${id}-titulo`} class="antetitulo">Para llevarte</h2>
+  <p class="para-llevarte__frase"><slot /></p>
+</section>

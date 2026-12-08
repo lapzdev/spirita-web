@@ -1,0 +1,19 @@
+---
+/** Migas de pan: Inicio › Pilar. Un paso sin href es la página actual (aria-current). */
+interface Props {
+  pasos: { texto: string; href?: string }[];
+}
+const { pasos } = Astro.props;
+---
+
+<nav class="ruta meta" aria-label="Ruta">
+  <ol>
+    {
+      pasos.map((paso) => (
+        <li>
+          {paso.href ? <a href={paso.href}>{paso.texto}</a> : <span aria-current="page">{paso.texto}</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

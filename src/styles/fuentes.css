@@ -1,0 +1,63 @@
+/*
+  Tipografías propias (OFL), servidas desde /fonts/ en WOFF2 con subconjunto latino
+  (incluye tildes, ñ, ¿¡, «», – y —). Licencias en public/fonts/OFL-*.txt.
+  Spectral 400 y Jost se precargan en Base.astro porque aparecen en todas las páginas.
+*/
+@layer base {
+  @font-face {
+    font-family: Jost;
+    src: url('/fonts/jost-variable.woff2') format('woff2');
+    font-weight: 400 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: Spectral;
+    src: url('/fonts/spectral-300-normal.woff2') format('woff2');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* La cita destacada usa Spectral 300 cursiva (guía §5.4). */
+  @font-face {
+    font-family: Spectral;
+    src: url('/fonts/spectral-300-italic.woff2') format('woff2');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: Spectral;
+    src: url('/fonts/spectral-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: Spectral;
+    src: url('/fonts/spectral-400-italic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: Spectral;
+    src: url('/fonts/spectral-500-normal.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: Spectral;
+    src: url('/fonts/spectral-600-normal.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Ojo pequeño: glifo por defecto de las secciones rotativas y icono de la Lente «Tradición». -->
+  <path d="M2.5 14c5.5-6 13.5-6 19 0-5.5 6-13.5 6-19 0Z"/>
+  <circle cx="12" cy="14" r="2.5"/>
+  <path d="M12 3.5v3M7 5.5l1.2 2M17 5.5l-1.2 2"/>
+</svg>

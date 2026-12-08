@@ -1,0 +1,25 @@
+---
+/**
+ * Lente: marca si un pasaje habla desde la Tradición, la Experiencia o la Investigación.
+ * Es la seña editorial de Spirita (BUILD.md §7, guía §5.4). Usarla con intención.
+ * Iconos: Tradición = ojo, Experiencia = mano, Investigación = lupa.
+ */
+import Glifo from '@/components/marca/Glifo.astro';
+import Icono from '@/components/public/Icono.astro';
+
+interface Props {
+  tipo: 'tradicion' | 'experiencia' | 'investigacion';
+}
+const { tipo } = Astro.props;
+const etiquetas = { tradicion: 'Tradición', experiencia: 'Experiencia', investigacion: 'Investigación' };
+---
+
+<aside class:list={['lente', `lente--${tipo}`]} aria-label={`Lente: ${etiquetas[tipo]}`}>
+  <p class="lente__etiqueta antetitulo">
+    {tipo === 'tradicion' && <Glifo pilar="ojo" tamano={20} />}
+    {tipo === 'experiencia' && <Icono nombre="mano" />}
+    {tipo === 'investigacion' && <Icono nombre="buscar" />}
+    {etiquetas[tipo]}
+  </p>
+  <div class="lente__cuerpo"><slot /></div>
+</aside>

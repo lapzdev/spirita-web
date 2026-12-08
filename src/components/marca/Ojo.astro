@@ -1,0 +1,12 @@
+---
+/** Isotipo del ojo con rayos. Decorativo: la marca siempre va acompañada de «SPIRITA». */
+import OjoSvg from '@/assets/marca/ojo.svg';
+
+interface Props {
+  tamano?: number;
+  class?: string;
+}
+const { tamano = 32, class: clase } = Astro.props;
+---
+
+<OjoSvg width={tamano} height={tamano} class:list={['ojo', clase]} aria-hidden="true" focusable="false" />

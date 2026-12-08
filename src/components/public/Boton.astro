@@ -1,0 +1,32 @@
+---
+/**
+ * Botón o enlace con aspecto de botón (guía §5.6).
+ * - principal: una sola vez por vista (Suscribirme, Enviar).
+ * - secundario: Leer, Ver en Hotmart, Boletín de la cabecera.
+ * Si recibe `href` es un <a>; si no, un <button>.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = {
+  variante?: 'principal' | 'secundario';
+  href?: string;
+  type?: 'button' | 'submit';
+  rel?: string;
+  class?: string;
+} & Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type' | 'class'>;
+
+const { variante = 'secundario', href, type = 'button', class: clase, ...resto } = Astro.props;
+const clases = ['boton', `boton--${variante}`, clase];
+---
+
+{
+  href ? (
+    <a href={href} class:list={clases} {...resto}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={clases} {...resto}>
+      <slot />
+    </button>
+  )
+}

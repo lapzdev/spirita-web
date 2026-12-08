@@ -1,0 +1,26 @@
+---
+/**
+ * Antetítulo: glifo + PILAR · tipo de pieza, en Jost 600 mayúsculas espaciadas y color acento.
+ */
+import Glifo from '@/components/marca/Glifo.astro';
+import { buscarPilar, type SlugPilar, type TipoDePieza } from '@/lib/marca/pilares';
+
+interface Props {
+  pilar: SlugPilar;
+  tipo?: TipoDePieza;
+  /** Tamaño del glifo: 14 px en tarjetas, 16 px en la cabecera del artículo. */
+  tamanoGlifo?: number;
+  /** Si se pasa, el nombre del pilar enlaza a su página. */
+  enlazar?: boolean;
+  class?: string;
+}
+
+const { pilar, tipo, tamanoGlifo = 14, enlazar = false, class: clase } = Astro.props;
+const { nombre } = buscarPilar(pilar);
+---
+
+<p class:list={['antetitulo', clase]}>
+  <Glifo pilar={pilar} tamano={tamanoGlifo} />
+  {enlazar ? <a href={`/${pilar}/`}>{nombre}</a> : <span>{nombre}</span>}
+  {tipo && <span class="antetitulo__tipo">· {tipo}</span>}
+</p>

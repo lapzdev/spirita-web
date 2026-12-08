@@ -1,0 +1,61 @@
+/* Formularios (guía §5.7). */
+@layer componentes {
+  .campo { display: grid; gap: var(--e-2); }
+  .campo__etiqueta {
+    font: 500 var(--t-ui) / 1.4 var(--f-ui);
+  }
+  .campo__requerido {
+    margin-inline-start: var(--e-2);
+    color: var(--texto-2);
+    font-weight: 400;
+    font-size: var(--t-meta);
+  }
+  .campo__entrada {
+    inline-size: 100%;
+    min-block-size: 48px;
+    padding: var(--e-2) var(--e-3);
+    border: 1px solid var(--borde-campo);
+    border-radius: var(--r-1);
+    background: var(--superficie);
+    color: var(--texto);
+    font: 400 var(--t-ui) / 1.4 var(--f-ui);
+  }
+  /* En foco el borde pasa a 2 px del color de foco; el contorno general también se ve. */
+  .campo__entrada:focus-visible {
+    border-color: var(--foco);
+    box-shadow: inset 0 0 0 1px var(--foco);
+    outline-offset: 2px;
+  }
+  .campo--error .campo__entrada { border-color: var(--aviso); }
+  .campo__ayuda {
+    color: var(--texto-2);
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+  }
+  .campo__error {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    color: var(--aviso);
+    font: 500 var(--t-meta) / 1.45 var(--f-ui);
+  }
+
+  .casilla {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--e-3);
+    font: 400 var(--t-meta) / 1.45 var(--f-ui);
+  }
+  .casilla input {
+    inline-size: 20px;
+    block-size: 20px;
+    margin: 0;
+    margin-block-start: .1rem;
+    flex: none;
+    accent-color: var(--boton-fondo);
+  }
+  /* El texto amplía el área clicable hasta el mínimo de 44 px de alto. */
+  .casilla label {
+    min-block-size: 24px;
+    cursor: pointer;
+  }
+}

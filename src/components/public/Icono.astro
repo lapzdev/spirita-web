@@ -1,0 +1,46 @@
+---
+/**
+ * Iconos de interfaz de Lucide con trazo 1,5 para que casen con los glifos (guía §6.2).
+ * Se dibujan en el build como SVG en línea: no envían JavaScript.
+ * Siempre decorativos: el texto visible o el aria-label del control da el nombre.
+ */
+import Search from '@lucide/astro/icons/search';
+import Sun from '@lucide/astro/icons/sun';
+import Moon from '@lucide/astro/icons/moon';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Info from '@lucide/astro/icons/info';
+import Eye from '@lucide/astro/icons/eye';
+import Hand from '@lucide/astro/icons/hand';
+import Clock from '@lucide/astro/icons/clock';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import Link from '@lucide/astro/icons/link';
+import Play from '@lucide/astro/icons/play';
+
+const iconos = {
+  buscar: Search,
+  sol: Sun,
+  luna: Moon,
+  saliente: ArrowUpRight,
+  info: Info,
+  ojo: Eye,
+  mano: Hand,
+  reloj: Clock,
+  desplegar: ChevronDown,
+  enlace: Link,
+  reproducir: Play,
+};
+
+export type NombreIcono = keyof typeof iconos;
+
+interface Props {
+  nombre: NombreIcono;
+  /** 16, 20 o 24 px. */
+  tamano?: 16 | 20 | 24;
+  class?: string;
+}
+
+const { nombre, tamano = 20, class: clase } = Astro.props;
+const Componente = iconos[nombre];
+---
+
+<Componente size={tamano} stroke-width={1.5} class:list={['icono', clase]} aria-hidden="true" focusable="false" />

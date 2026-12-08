@@ -1,0 +1,60 @@
+---
+/**
+ * Plantilla base de todas las páginas públicas.
+ * - lang="es", un solo H1 por página (lo pone cada página), «Saltar al contenido».
+ * - Script en línea (< 300 bytes) que aplica el modo guardado antes de pintar.
+ * - Fuera de producción, o si la página lo pide, noindex.
+ */
+import '@/styles/global.css';
+import Cabecera from '@/components/public/Cabecera.astro';
+import Pie from '@/components/public/Pie.astro';
+import { ES_PRODUCCION, SITIO } from '@/lib/sitio';
+import type { SlugPilar } from '@/lib/marca/pilares';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  /** false para páginas que no deben aparecer en buscadores (/_estilo/, /ir/, /panel/). */
+  indexar?: boolean;
+  pilarActual?: SlugPilar;
+}
+
+const { titulo, descripcion = SITIO.descripcion, indexar = true, pilarActual } = Astro.props;
+// La canónica siempre apunta a producción, también desde la vista previa (BUILD.md §12).
+const canonica = new URL(Astro.url.pathname, SITIO.urlCanonica).href;
+const tituloCompleto = titulo === SITIO.nombre ? titulo : `${titulo} · ${SITIO.nombre}`;
+const noIndexar = !ES_PRODUCCION || !indexar;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try{const t=localStorage.getItem('spirita-tema');if(t==='noche'||t==='papel')document.documentElement.dataset.tema=t}catch{void 0}
+    </script>
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    {noIndexar && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/spectral-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:site_name" content={SITIO.nombre} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <Cabecera pilarActual={pilarActual} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie />
+  </body>
+</html>

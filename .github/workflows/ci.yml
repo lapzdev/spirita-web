@@ -1,0 +1,81 @@
+# Integración continua: en cada PR y en cada push a develop o main.
+# Tipos, lint, pruebas unitarias, build, enlaces internos, e2e con axe y Lighthouse.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    name: Tipos, lint, pruebas y accesibilidad
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUBLIC_ENTORNO: pruebas
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Tipos (astro check)
+        run: npm run check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Pruebas unitarias (Vitest)
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Enlaces internos
+        run: npm run enlaces
+
+      - name: Instalar Chromium para Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E y accesibilidad (Playwright + axe)
+        run: npm run test:e2e -- --trace off
+
+      - name: Guardar informe de Playwright si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-playwright
+          path: playwright-report/
+          retention-days: 7
+
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Lighthouse mide el build tal como sería en producción (sin el noindex de pruebas),
+    # salvo SEO, que en la fase 0 solo avisa: la portada provisional no se indexa a propósito.
+    env:
+      PUBLIC_ENTORNO: produccion
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.16 autorun

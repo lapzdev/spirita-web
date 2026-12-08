@@ -1,0 +1,23 @@
+/*
+  Hoja global: se importa una vez en Base.astro. Vite la empaqueta y le pone hash.
+  El orden de capas está declarado en base.css: reset, tokens, base, layout, componentes, utilidades.
+*/
+@import './base.css';
+@import './tokens.css';
+@import './fuentes.css';
+@import './layout.css';
+@import './components/marca.css';
+@import './components/boton.css';
+@import './components/antetitulo.css';
+@import './components/firma.css';
+@import './components/ruta.css';
+@import './components/cabecera.css';
+@import './components/pie.css';
+@import './components/tarjeta-articulo.css';
+@import './components/tarjeta-pilar.css';
+@import './components/destacado.css';
+@import './components/tarjeta-producto.css';
+@import './components/formulario.css';
+@import './components/boletin.css';
+@import './components/articulo.css';
+@import './components/chip-estado.css';

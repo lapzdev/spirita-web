@@ -1,0 +1,33 @@
+/*
+  Chips de estado del panel (guía §5.9). El panel siempre está en modo Papel, por eso los
+  colores de punto usan los valores «tinta» de la paleta directamente. El texto siempre se ve.
+*/
+@layer componentes {
+  .chip-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-block-size: 28px;
+    padding: var(--e-1) var(--e-3);
+    border: 1px solid var(--linea);
+    border-radius: var(--r-1);
+    background: var(--fondo);
+    color: var(--texto);
+    font: 500 var(--t-meta) / 1.2 var(--f-ui);
+    white-space: nowrap;
+  }
+  .chip-estado__punto {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--punto);
+  }
+  .chip-estado--draft { --punto: var(--tinta-2); }
+  .chip-estado--in_review { --punto: var(--violeta-tinta); }
+  .chip-estado--changes_requested { --punto: var(--coral-tinta); }
+  .chip-estado--approved,
+  .chip-estado--scheduled { --punto: var(--oro-tinta); }
+  .chip-estado--published { --punto: var(--verde-tinta); }
+  .chip-estado--archived { --punto: var(--tinta-2); }
+  .chip-estado--archived .chip-estado__texto { text-decoration: line-through; }
+}
