@@ -81,3 +81,14 @@ Registro de lo que se ha decidido durante la construcción de la nueva web, por 
 - **Dirección:** tareas de Hostinger de BUILD.md §13.1 y §13.6 (subdominio `pruebas` con contraseña, SSH, clave de despliegue, secretos en GitHub). Ver docs/operacion.md.
 - **Editor:** descripciones definitivas de los pilares y confirmar el pilar de cada artículo migrado (tabla de BUILD.md §2).
 - **Community:** URLs de Instagram y TikTok para el pie (hoy marcadas `[PENDIENTE]`).
+
+---
+
+## Mantenimiento
+
+### 11-dic-2026 · Alertas de `npm audit` en `css-what`
+
+- **Qué pasaba:** `npm audit` daba 4 alertas moderadas (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff) en `css-what` 7.0.0, que llega por `astro` → `svgo` 4.1.0 → `css-select` 6.0.0. `npm audit fix --force` proponía bajar a `astro` 5.15.9: descartado, rompería el proyecto.
+- **Riesgo real:** casi nulo. Astro solo carga `svgo` si se activa `experimental.svgOptimizer`, y este proyecto no lo hace; además solo procesaría SVG propios durante la compilación, nunca entrada de visitantes.
+- **Decisión:** `overrides` en `package.json`, limitado al árbol de `svgo`, que sube `css-what` a ^8.1.0 (versión corregida, 2-dic-2026) y `css-select` a ^7.0.0 (la que acepta `css-what` 8). No cambia nada fuera de `svgo`. Se comprobó que `svgo` sigue optimizando los SVG del proyecto y aplicando selectores CSS con las versiones nuevas, y que `npm run verificar` pasa entero.
+- **Cuándo quitarlo:** cuando una versión de `svgo` dependa ya de `css-what` ≥ 8.1.0 y Astro la incluya. Entonces se borra el bloque `overrides` y se regenera el lockfile.
